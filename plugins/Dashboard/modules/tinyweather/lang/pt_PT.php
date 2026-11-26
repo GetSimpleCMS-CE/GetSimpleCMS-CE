@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Trovoada com granizo',
 	'tw_lang_99_Thunderstorm'	=>	'Trovoada com granizo forte',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Desconhecido',
+	'tw_lang_Edit'	=>	'Definições do tempo',
+	'tw_lang_Modal_Title'	=>	'Localização do tempo',
+	'tw_lang_Close'	=>	'Fechar',
+	'tw_lang_Save'	=>	'Guardar',
+	'tw_lang_Saved'	=>	'Guardado!',
+	'tw_lang_Mode'	=>	'Origem da localização',
+	'tw_lang_Mode_manual'	=>	'Localização manual',
+	'tw_lang_Mode_ip'	=>	'Automática (endereço IP, pode ser imprecisa)',
+	'tw_lang_Search'	=>	'Procurar um local',
+	'tw_lang_Search_placeholder'	=>	'ex. New York',
+	'tw_lang_Search_btn'	=>	'Procurar',
+	'tw_lang_Searching'	=>	'A procurar...',
+	'tw_lang_No_results'	=>	'Nenhum local encontrado.',
+	'tw_lang_Search_error'	=>	'A pesquisa falhou. Tente novamente.',
+	'tw_lang_Name'	=>	'Nome apresentado',
+	'tw_lang_Latitude'	=>	'Latitude',
+	'tw_lang_Longitude'	=>	'Longitude',
+	'tw_lang_Unit'	=>	'Unidade de temperatura',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Coordenadas inválidas. A latitude deve estar entre -90 e 90 e a longitude entre -180 e 180.',
+	'tw_lang_Err_save'	=>	'Não foi possível guardar as definições. Verifique as permissões da pasta.',
+	'tw_lang_Err_load'	=>	'Tempo indisponível',
+	'tw_lang_Err_loc'	=>	'Localização indisponível. Defina-a manualmente através do ícone da engrenagem.',
+	'tw_lang_Geo_lang'	=>	'pt',
+
 ];

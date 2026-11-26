@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Torden med hagl',
 	'tw_lang_99_Thunderstorm'	=>	'Torden med kraftig hagl',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Ukjent',
+	'tw_lang_Edit'	=>	'Værinnstillinger',
+	'tw_lang_Modal_Title'	=>	'Værets plassering',
+	'tw_lang_Close'	=>	'Lukk',
+	'tw_lang_Save'	=>	'Lagre',
+	'tw_lang_Saved'	=>	'Lagret!',
+	'tw_lang_Mode'	=>	'Plasseringskilde',
+	'tw_lang_Mode_manual'	=>	'Manuell plassering',
+	'tw_lang_Mode_ip'	=>	'Automatisk (IP-adresse, kan være unøyaktig)',
+	'tw_lang_Search'	=>	'Søk etter et sted',
+	'tw_lang_Search_placeholder'	=>	'f.eks. New York',
+	'tw_lang_Search_btn'	=>	'Søk',
+	'tw_lang_Searching'	=>	'Søker...',
+	'tw_lang_No_results'	=>	'Fant ingen steder.',
+	'tw_lang_Search_error'	=>	'Søket mislyktes. Prøv igjen.',
+	'tw_lang_Name'	=>	'Visningsnavn',
+	'tw_lang_Latitude'	=>	'Breddegrad',
+	'tw_lang_Longitude'	=>	'Lengdegrad',
+	'tw_lang_Unit'	=>	'Temperaturenhet',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Ugyldige koordinater. Breddegraden må være mellom -90 og 90 og lengdegraden mellom -180 og 180.',
+	'tw_lang_Err_save'	=>	'Kunne ikke lagre innstillingene. Sjekk mappetillatelsene.',
+	'tw_lang_Err_load'	=>	'Været er utilgjengelig',
+	'tw_lang_Err_loc'	=>	'Plasseringen er utilgjengelig. Angi den manuelt via tannhjulikonet.',
+	'tw_lang_Geo_lang'	=>	'no',
+
 ];

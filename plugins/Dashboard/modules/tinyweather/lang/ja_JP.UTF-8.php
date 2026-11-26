@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'雹を伴う雷雨',
 	'tw_lang_99_Thunderstorm'	=>	'激しい雹を伴う雷雨',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'不明',
+	'tw_lang_Edit'	=>	'天気の設定',
+	'tw_lang_Modal_Title'	=>	'天気の地域',
+	'tw_lang_Close'	=>	'閉じる',
+	'tw_lang_Save'	=>	'保存',
+	'tw_lang_Saved'	=>	'保存しました！',
+	'tw_lang_Mode'	=>	'位置情報の取得方法',
+	'tw_lang_Mode_manual'	=>	'手動で指定',
+	'tw_lang_Mode_ip'	=>	'自動（IPアドレス・精度が低い場合があります）',
+	'tw_lang_Search'	=>	'場所を検索',
+	'tw_lang_Search_placeholder'	=>	'例: New York',
+	'tw_lang_Search_btn'	=>	'検索',
+	'tw_lang_Searching'	=>	'検索中...',
+	'tw_lang_No_results'	=>	'場所が見つかりませんでした。',
+	'tw_lang_Search_error'	=>	'検索に失敗しました。もう一度お試しください。',
+	'tw_lang_Name'	=>	'表示名',
+	'tw_lang_Latitude'	=>	'緯度',
+	'tw_lang_Longitude'	=>	'経度',
+	'tw_lang_Unit'	=>	'温度の単位',
+	'tw_lang_Unit_C'	=>	'摂氏 ',
+	'tw_lang_Unit_F'	=>	'華氏 ',
+	'tw_lang_Err_coords'	=>	'座標が正しくありません。緯度は -90〜90、経度は -180〜180 の範囲で指定してください。',
+	'tw_lang_Err_save'	=>	'設定を保存できませんでした。フォルダの権限を確認してください。',
+	'tw_lang_Err_load'	=>	'天気を取得できません',
+	'tw_lang_Err_loc'	=>	'位置情報を取得できません。歯車アイコンから手動で設定してください。',
+	'tw_lang_Geo_lang'	=>	'ja',
+
 ];

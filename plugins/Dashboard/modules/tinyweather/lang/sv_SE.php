@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Åska med hagel',
 	'tw_lang_99_Thunderstorm'	=>	'Åska med kraftigt hagel',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Okänd',
+	'tw_lang_Edit'	=>	'Väderinställningar',
+	'tw_lang_Modal_Title'	=>	'Vädrets plats',
+	'tw_lang_Close'	=>	'Stäng',
+	'tw_lang_Save'	=>	'Spara',
+	'tw_lang_Saved'	=>	'Sparat!',
+	'tw_lang_Mode'	=>	'Platskälla',
+	'tw_lang_Mode_manual'	=>	'Manuell plats',
+	'tw_lang_Mode_ip'	=>	'Automatisk (IP-adress, kan vara felaktig)',
+	'tw_lang_Search'	=>	'Sök efter en plats',
+	'tw_lang_Search_placeholder'	=>	't.ex. New York',
+	'tw_lang_Search_btn'	=>	'Sök',
+	'tw_lang_Searching'	=>	'Söker...',
+	'tw_lang_No_results'	=>	'Inga platser hittades.',
+	'tw_lang_Search_error'	=>	'Sökningen misslyckades. Försök igen.',
+	'tw_lang_Name'	=>	'Visningsnamn',
+	'tw_lang_Latitude'	=>	'Latitud',
+	'tw_lang_Longitude'	=>	'Longitud',
+	'tw_lang_Unit'	=>	'Temperaturenhet',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Ogiltiga koordinater. Latituden måste vara mellan -90 och 90 och longituden mellan -180 och 180.',
+	'tw_lang_Err_save'	=>	'Det gick inte att spara inställningarna. Kontrollera mappbehörigheterna.',
+	'tw_lang_Err_load'	=>	'Vädret är inte tillgängligt',
+	'tw_lang_Err_loc'	=>	'Platsen är inte tillgänglig. Ange den manuellt via kugghjulsikonen.',
+	'tw_lang_Geo_lang'	=>	'sv',
+
 ];

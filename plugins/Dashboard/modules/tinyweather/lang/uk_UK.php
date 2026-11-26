@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Гроза з градом',
 	'tw_lang_99_Thunderstorm'	=>	'Гроза з сильним градом',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Невідомо',
+	'tw_lang_Edit'	=>	'Налаштування погоди',
+	'tw_lang_Modal_Title'	=>	'Місцезнаходження для погоди',
+	'tw_lang_Close'	=>	'Закрити',
+	'tw_lang_Save'	=>	'Зберегти',
+	'tw_lang_Saved'	=>	'Збережено!',
+	'tw_lang_Mode'	=>	'Джерело місцезнаходження',
+	'tw_lang_Mode_manual'	=>	'Вручну',
+	'tw_lang_Mode_ip'	=>	'Автоматично (за IP-адресою, може бути неточно)',
+	'tw_lang_Search'	=>	'Знайти місце',
+	'tw_lang_Search_placeholder'	=>	'наприклад, New York',
+	'tw_lang_Search_btn'	=>	'Знайти',
+	'tw_lang_Searching'	=>	'Пошук...',
+	'tw_lang_No_results'	=>	'Місць не знайдено.',
+	'tw_lang_Search_error'	=>	'Помилка пошуку. Спробуйте ще раз.',
+	'tw_lang_Name'	=>	'Назва для відображення',
+	'tw_lang_Latitude'	=>	'Широта',
+	'tw_lang_Longitude'	=>	'Довгота',
+	'tw_lang_Unit'	=>	'Одиниця температури',
+	'tw_lang_Unit_C'	=>	'Цельсій ',
+	'tw_lang_Unit_F'	=>	'Фаренгейт ',
+	'tw_lang_Err_coords'	=>	'Недійсні координати. Широта має бути від -90 до 90, довгота — від -180 до 180.',
+	'tw_lang_Err_save'	=>	'Не вдалося зберегти налаштування. Перевірте дозволи для папки.',
+	'tw_lang_Err_load'	=>	'Погода недоступна',
+	'tw_lang_Err_loc'	=>	'Місцезнаходження недоступне. Вкажіть його вручну через значок шестерні.',
+	'tw_lang_Geo_lang'	=>	'uk',
+
 ];

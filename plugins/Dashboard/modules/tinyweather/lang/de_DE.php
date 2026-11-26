@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Gewitter mit Hagel',
 	'tw_lang_99_Thunderstorm'	=>	'Gewitter mit schwerem Hagel',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Unbekannt',
+	'tw_lang_Edit'	=>	'Wettereinstellungen',
+	'tw_lang_Modal_Title'	=>	'Wetterstandort',
+	'tw_lang_Close'	=>	'Schließen',
+	'tw_lang_Save'	=>	'Speichern',
+	'tw_lang_Saved'	=>	'Gespeichert!',
+	'tw_lang_Mode'	=>	'Standortquelle',
+	'tw_lang_Mode_manual'	=>	'Manueller Standort',
+	'tw_lang_Mode_ip'	=>	'Automatisch (IP-Adresse, evtl. ungenau)',
+	'tw_lang_Search'	=>	'Ort suchen',
+	'tw_lang_Search_placeholder'	=>	'z. B. New York',
+	'tw_lang_Search_btn'	=>	'Suchen',
+	'tw_lang_Searching'	=>	'Suche läuft...',
+	'tw_lang_No_results'	=>	'Keine Orte gefunden.',
+	'tw_lang_Search_error'	=>	'Suche fehlgeschlagen. Bitte erneut versuchen.',
+	'tw_lang_Name'	=>	'Anzeigename',
+	'tw_lang_Latitude'	=>	'Breitengrad',
+	'tw_lang_Longitude'	=>	'Längengrad',
+	'tw_lang_Unit'	=>	'Temperatureinheit',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Ungültige Koordinaten. Der Breitengrad muss zwischen -90 und 90 liegen, der Längengrad zwischen -180 und 180.',
+	'tw_lang_Err_save'	=>	'Die Einstellungen konnten nicht gespeichert werden. Bitte Ordnerberechtigungen prüfen.',
+	'tw_lang_Err_load'	=>	'Wetter nicht verfügbar',
+	'tw_lang_Err_loc'	=>	'Standort nicht verfügbar. Bitte manuell über das Zahnradsymbol festlegen.',
+	'tw_lang_Geo_lang'	=>	'de',
+
 ];

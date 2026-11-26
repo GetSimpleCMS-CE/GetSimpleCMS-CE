@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Orage avec grêle',
 	'tw_lang_99_Thunderstorm'	=>	'Orage avec forte grêle',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Inconnu',
+	'tw_lang_Edit'	=>	'Réglages météo',
+	'tw_lang_Modal_Title'	=>	'Localisation météo',
+	'tw_lang_Close'	=>	'Fermer',
+	'tw_lang_Save'	=>	'Enregistrer',
+	'tw_lang_Saved'	=>	'Enregistré !',
+	'tw_lang_Mode'	=>	'Source de la localisation',
+	'tw_lang_Mode_manual'	=>	'Localisation manuelle',
+	'tw_lang_Mode_ip'	=>	'Automatique (adresse IP, parfois imprécise)',
+	'tw_lang_Search'	=>	'Rechercher un lieu',
+	'tw_lang_Search_placeholder'	=>	'p. ex. New York',
+	'tw_lang_Search_btn'	=>	'Rechercher',
+	'tw_lang_Searching'	=>	'Recherche...',
+	'tw_lang_No_results'	=>	'Aucun lieu trouvé.',
+	'tw_lang_Search_error'	=>	'La recherche a échoué. Veuillez réessayer.',
+	'tw_lang_Name'	=>	'Nom affiché',
+	'tw_lang_Latitude'	=>	'Latitude',
+	'tw_lang_Longitude'	=>	'Longitude',
+	'tw_lang_Unit'	=>	'Unité de température',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Coordonnées invalides. La latitude doit être comprise entre -90 et 90 et la longitude entre -180 et 180.',
+	'tw_lang_Err_save'	=>	'Impossible d\'enregistrer les réglages. Vérifiez les permissions du dossier.',
+	'tw_lang_Err_load'	=>	'Météo indisponible',
+	'tw_lang_Err_loc'	=>	'Localisation indisponible. Définissez-la manuellement via l\'icône d\'engrenage.',
+	'tw_lang_Geo_lang'	=>	'fr',
+
 ];
