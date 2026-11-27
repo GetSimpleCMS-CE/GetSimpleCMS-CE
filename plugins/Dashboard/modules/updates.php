@@ -3,7 +3,7 @@
  * Module Name: GS Updates
  * Module ID: updates
  * Description: Shows available system and plugin updates.
- * Version: 1.0
+ * Version: 1.1
  * Default W: 4
  * Default H: 2
  */
@@ -17,16 +17,77 @@ $uid = 'upd_' . substr(md5(__FILE__), 0, 6);
 
 global $site_version_no, $plugin_info, $live_plugins;
 
+// ── Cached remote fetch ───────────────────────────────────
+if (!function_exists('dash_upd_fetch')) {
+	function dash_upd_fetch($url, $name) {
+		$dir  = GSDATAOTHERPATH . 'dashboard/';
+		$file = $dir . 'updates-' . $name . '.cache.json';
+		$ttl_ok   = 12 * 3600;
+		$ttl_fail = 15 * 60;
+
+		$cache = null;
+		if (is_file($file)) {
+			$c = json_decode((string)@file_get_contents($file), true);
+			if (is_array($c) && isset($c['t'])) $cache = $c;
+		}
+		if ($cache) {
+			$age = time() - (int)$cache['t'];
+			$ttl = !empty($cache['ok']) ? $ttl_ok : $ttl_fail;
+			if ($age >= 0 && $age < $ttl) {
+				return isset($cache['data']) ? $cache['data'] : null;
+			}
+		}
+
+		// Cache missing or expired: fetch with short timeouts
+		$raw = false;
+		if (function_exists('curl_init')) {
+			$ch = curl_init($url);
+			curl_setopt_array($ch, array(
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_CONNECTTIMEOUT => 2,
+				CURLOPT_TIMEOUT        => 3,
+				CURLOPT_FOLLOWLOCATION => true,
+				CURLOPT_MAXREDIRS      => 3,
+			));
+			$raw = curl_exec($ch);
+			$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+			curl_close($ch);
+			if ($code !== 200) $raw = false;
+		} elseif (ini_get('allow_url_fopen')) {
+			$ctx = stream_context_create(array('http' => array('timeout' => 3)));
+			$raw = @file_get_contents($url, false, $ctx);
+		}
+
+		$data = ($raw !== false && $raw !== '') ? $raw : null;
+		$ok   = ($data !== null && json_decode($data) !== null);
+		if (!$ok) {
+			// Keep the last known good copy (if any) and back off
+			$data = ($cache && isset($cache['data'])) ? $cache['data'] : null;
+		}
+
+		if (!is_dir($dir)) @mkdir($dir, 0755, true);
+		@file_put_contents($file, json_encode(array(
+			't'    => time(),
+			'ok'   => $ok,
+			'data' => $data,
+		)), LOCK_EX);
+
+		return $data;
+	}
+}
+
 // ── System update check ───────────────────────────────────
 $system_update = null;
 try {
-	$ctx = stream_context_create(array('http' => array('timeout' => 5)));
-	$raw = @file_get_contents('https://getsimplecms-ce.github.io/upgrade.json', false, $ctx);
+	$raw = dash_upd_fetch('https://getsimplecms-ce.github.io/upgrade.json', 'system');
 	if ($raw) {
-		foreach (json_decode($raw) as $entry) {
-			if (version_compare($entry->version, $site_version_no, '>')) {
-				$system_update = $entry->version;
-				break;
+		$list = json_decode($raw);
+		if (is_array($list) || is_object($list)) {
+			foreach ($list as $entry) {
+				if (isset($entry->version) && version_compare($entry->version, $site_version_no, '>')) {
+					$system_update = $entry->version;
+					break;
+				}
 			}
 		}
 	}
@@ -36,12 +97,12 @@ try {
 $plugin_updates = 0;
 $plugin_update_names = array();
 try {
-	$ctx = stream_context_create(array('http' => array('timeout' => 5)));
-	$raw = @file_get_contents('https://getsimplecms-ce-plugins.github.io/db.json', false, $ctx);
-	if ($raw) {
+	$raw = dash_upd_fetch('https://getsimplecms-ce-plugins.github.io/db.json', 'plugins');
+	$list = $raw ? json_decode($raw, true) : null;
+	if (is_array($list)) {
 		$db = array();
-		foreach (json_decode($raw, true) as $p) {
-			$db[strtolower($p['id'])] = $p;
+		foreach ($list as $p) {
+			if (isset($p['id'])) $db[strtolower($p['id'])] = $p;
 		}
 		// Only check .php files directly in GSPLUGINPATH, not subdirectories
 		foreach (glob(GSPLUGINPATH . '*.php') ?: array() as $filepath) {

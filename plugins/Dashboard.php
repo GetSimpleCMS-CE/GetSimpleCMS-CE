@@ -9,7 +9,7 @@ i18n_merge($Dashboard) || i18n_merge($Dashboard, 'en_US');
 register_plugin(
 	$Dashboard,
 	'Dashboard',
-	'1.3',
+	'1.4',
 	'risingisland',
 	'https://www.getsimple-ce.ovh/',
 	'Customizable admin dashboard shown after login.',
@@ -33,7 +33,14 @@ function dash_get_modules() {
 			'Default W'   => '4',
 			'Default H'   => '2',
 		);
-		$contents = file_get_contents($file);
+		// Module headers sit at the top of the file, so read only the first 4 KB
+		// instead of the whole file (tinyweather.php alone is ~90 KB).
+		$contents = '';
+		$fh = @fopen($file, 'rb');
+		if ($fh) {
+			$contents = (string)fread($fh, 4096);
+			fclose($fh);
+		}
 		foreach ($headers as $key => $val) {
 			if (preg_match('/' . preg_quote($key, '/') . ':\s*(.+)/i', $contents, $match)) {
 				$headers[$key] = trim($match[1]);

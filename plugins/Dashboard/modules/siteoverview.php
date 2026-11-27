@@ -3,7 +3,7 @@
  * Module Name: Site Overview
  * Module ID: siteoverview
  * Description: Displays page, upload, and user count at a glance.
- * Version: 1.0
+ * Version: 1.1
  * Default W: 12
  * Default H: 2
  */
@@ -18,9 +18,49 @@ $uid = 'sov_' . substr(md5(__FILE__), 0, 6);
 
 // ── Counts ────────────────────────────────────────────────
 $page_count   = defined('GSDATAPAGESPATH') ? count(glob(GSDATAPAGESPATH . '*.xml') ?: array()) : 0;
-$upload_files = defined('GSDATAUPLOADPATH') ? (glob(GSDATAUPLOADPATH . '{*,*/*,*/*/*}', GLOB_BRACE) ?: array()) : array();
-$upload_count = count(array_filter($upload_files, 'is_file'));
 $user_count   = defined('GSUSERSPATH') ? count(glob(GSUSERSPATH . '*.xml') ?: array()) : 0;
+
+if (!function_exists('dash_sov_count_files')) {
+	function dash_sov_count_files($dir, $depth = 1, $max_depth = 3) {
+		$count = 0;
+		$items = @scandir($dir);
+		if (!$items) return 0;
+		foreach ($items as $item) {
+			if ($item[0] === '.') continue;
+			$path = $dir . $item;
+			if (is_dir($path)) {
+				if ($depth < $max_depth) $count += dash_sov_count_files($path . '/', $depth + 1, $max_depth);
+			} elseif (is_file($path)) {
+				$count++;
+			}
+		}
+		return $count;
+	}
+}
+
+$upload_count = 0;
+if (defined('GSDATAUPLOADPATH')) {
+	$sov_dir   = GSDATAOTHERPATH . 'dashboard/';
+	$sov_cache = $sov_dir . 'siteoverview.cache.json';
+	$sov_mtime = (int)@filemtime(GSDATAUPLOADPATH);
+	$sov_hit   = false;
+
+	if (is_file($sov_cache)) {
+		$c = json_decode((string)@file_get_contents($sov_cache), true);
+		if (is_array($c) && isset($c['t'], $c['mtime'], $c['count'])
+			&& (time() - (int)$c['t']) < 300 && (int)$c['mtime'] === $sov_mtime) {
+			$upload_count = (int)$c['count'];
+			$sov_hit = true;
+		}
+	}
+	if (!$sov_hit) {
+		$upload_count = dash_sov_count_files(GSDATAUPLOADPATH);
+		if (!is_dir($sov_dir)) @mkdir($sov_dir, 0755, true);
+		@file_put_contents($sov_cache, json_encode(array(
+			't' => time(), 'mtime' => $sov_mtime, 'count' => $upload_count,
+		)), LOCK_EX);
+	}
+}
 
 $stats = array(
 	array(
