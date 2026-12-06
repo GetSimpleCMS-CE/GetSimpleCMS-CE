@@ -4,7 +4,7 @@
  * Russian GetSimple CMS
  *
  * Date: 		2023.07.22
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators: GS Team 
  *
@@ -686,6 +686,10 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Это тестовое письмо от GetSimple CMS CE. <br>Если вы его получили, значит настройки SMTP работают корректно.",
 	"SMTP_TEST_SUCCESS"			=> "Тестовое письмо отправлено на %s",
 	"SMTP_TEST_FAILED"			=> "Отправка не удалась. Проверьте отладочный вывод ниже для получения подробностей.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Выберите плагин темы панели управления",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Классическая тема панели управления)",
+	"SIMPLEPRESS" 				=> "SimplePress (Современная тема панели управления)",
 
 ];
 

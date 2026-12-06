@@ -1,14 +1,10 @@
-
-	 
-	// pages.php
-	"IS_TEMPLATE"				=>	"Template",
-	"IN_MENU"					=>	"In Menu",<?php
+<?php
 
 /**
  * Norwegian Language File
  *
  * Date:		2025.05.05
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators: Thomasgrumpy, GS Team 
  *
@@ -687,6 +683,10 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Dette er en test-e-post fra GetSimple CMS CE. <br>Hvis du mottok den, fungerer SMTP-innstillingene riktig.",
 	"SMTP_TEST_SUCCESS"			=> "Test-e-post sendt til %s",
 	"SMTP_TEST_FAILED"			=> "Sending mislyktes. Sjekk feilsøkingsutdataene nedenfor for detaljer.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Velg admin-temaplugin",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassisk administrasjonstema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Moderne administrasjonstema)",
 	
 ];
 

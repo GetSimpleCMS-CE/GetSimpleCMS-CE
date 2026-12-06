@@ -4,7 +4,7 @@
  * Swedish Language File
  *
  * Date:		2025.05.05
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators:	Thomasgrumpy, GS Team
  *
@@ -683,6 +683,10 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Detta är ett testmeddelande från GetSimple CMS CE. <br>Om du har mottagit det fungerar dina SMTP-inställningar korrekt.",
 	"SMTP_TEST_SUCCESS"			=> "Testmeddelande skickat till %s",
 	"SMTP_TEST_FAILED"			=> "Skickandet misslyckades. Kontrollera felsökningsutdata nedan för mer information.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Välj tillägg för administratörstema",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassiskt administrationstema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Modernt administrationstema)",
 
 ];
 

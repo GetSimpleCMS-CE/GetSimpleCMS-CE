@@ -4,7 +4,7 @@
  * English Language File
  *
  * Date:		2009.09.10
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators: GS Team 
  *
@@ -683,6 +683,10 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "This is a test email from GetSimple CMS CE. <br>If you received it, your SMTP settings are working correctly.",
 	"SMTP_TEST_SUCCESS"			=> "Test email sent to %s",
 	"SMTP_TEST_FAILED"			=> "Send failed. Check the debug output below for details.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN"	=> "Choose Admin Theme Plugin",
+	"MASSIVEADMIN"				=> "MassiveAdmin (Classic admin theme)",
+	"SIMPLEPRESS"				=> "SimplePress (Modern admin theme)",
 	
 ];
 

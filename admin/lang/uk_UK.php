@@ -4,7 +4,7 @@
  * Ukranian Language File
  *
  * Date:		22 July 2023
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators: VeNickov, GS Team 
  *
@@ -684,6 +684,10 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Це тестовий лист від GetSimple CMS CE. <br>Якщо ви його отримали, ваші налаштування SMTP працюють правильно.",
 	"SMTP_TEST_SUCCESS"			=> "Тестовий лист надіслано на %s",
 	"SMTP_TEST_FAILED"			=> "Не вдалося надіслати лист. Перевірте налагоджувальний вивід нижче для отримання подробиць.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Виберіть плагін теми адміністративної панелі",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Класична тема адміністративної панелі)",
+	"SIMPLEPRESS" 				=> "SimplePress (Сучасна тема адміністративної панелі)",
 	
 ];
 

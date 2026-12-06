@@ -4,7 +4,7 @@
  * Japanese Language File
  *
  * Date:		2022-04-24
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators: GS Team 
  *
@@ -684,6 +684,10 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "これは GetSimple CMS CE からのテストメールです。<br>受信できた場合、SMTP 設定は正しく動作しています。",
 	"SMTP_TEST_SUCCESS"			=> "%s にテストメールを送信しました",
 	"SMTP_TEST_FAILED"			=> "送信に失敗しました。詳細は以下のデバッグ出力を確認してください。",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "管理画面のテーマプラグインを選択",
+	"MASSIVEADMIN" 				=> "MassiveAdmin（クラシック管理画面テーマ）",
+	"SIMPLEPRESS" 				=> "SimplePress（モダン管理画面テーマ）",
 	
 ];
 

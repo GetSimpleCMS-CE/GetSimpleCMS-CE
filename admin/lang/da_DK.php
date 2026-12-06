@@ -4,7 +4,7 @@
  * Danish Language File
  *
  * Date:		2025.05.05
- * Revision:	2026.06.19
+ * Revision:	2026.12.15
  * Version:		GetSimple 3.3.23 CE
  * Translators:	Thomasgrumpy, GS Team
  *
@@ -683,6 +683,10 @@ $i18n = [
 	"SMTP_TEST_BODY"            => "Dette er en testmail fra GetSimple CMS CE. <br>Hvis du har modtaget den, fungerer dine SMTP-indstillinger korrekt.",
 	"SMTP_TEST_SUCCESS"         => "Testmail sendt til %s",
 	"SMTP_TEST_FAILED"          => "Afsendelse mislykkedes. Se fejlfindingsoplysningerne nedenfor for detaljer.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Vælg admin-tema-plugin",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassisk administrationstema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Moderne administrationstema)",
 	
 ];
 
