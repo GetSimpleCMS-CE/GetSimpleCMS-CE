@@ -593,7 +593,7 @@ $urlPath="";
 						if ($fileExtension === 'svg') {
 							$imgSrc = '<img src="../data/uploads/'. $subDir . $upload['name'] .'" loading="lazy" />';
 						} else {
-							$thumbLink = $urlPath.'thumbsm.'.$upload['name'];
+							$thumbLink = $urlPath.'thumbnail.'.$upload['name'];
 							if (file_exists('../data/thumbs/'.$thumbLink)) {
 								$imgSrc='<img src="../data/thumbs/'. $thumbLink .'" loading="lazy" />';
 							} else {
