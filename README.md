@@ -73,6 +73,7 @@ Designed to be light and agile, the base install comes to you clutter free, with
 
 ### New:
 
+- [SimplePress](https://github.com/GetSimpleCMS-CE-plugins/plugin-SimplePress/wiki) Plugin: WordPress-inspired administration theme, dashboard and secure admin toolkit.
 - [Dashboard](https://github.com/GetSimpleCMS-CE-plugins/plugin-Dashboard/wiki) Plugin: Customizable admin dashboard shown after login.
 - [GS Config GUI](https://github.com/GetSimpleCMS-CE-plugins/plugin-GS_Config_GUI/wiki) Plugin: Visual editor for gsconfig.php configuration settings.
 - SVG support for Uploads & Filebrowser.
