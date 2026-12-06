@@ -10,13 +10,17 @@
 
 # setup inclusions
 $load['plugin'] = true;
-if(isset($_POST['lang']) && trim($_POST['lang']) != '') { $LANG = $_POST['lang']; }
+if(isset($_POST['lang']) && trim($_POST['lang']) != '') {
+	$LANG = preg_replace('/[^a-zA-Z0-9_-]/', '', $_POST['lang']);
+}
 include('inc/common.php');
 
-if (file_exists('../gsconfig.php')) {
-	$xml = @simplexml_load_file(GSDATAOTHERPATH . 'website.xml');
-	if ($xml && (string)$xml->SITEURL != '') {
-		die("Security Error: Setup has already been completed. Please delete admin/setup.php manually.");
+if(isset($_POST['lang']) && trim($_POST['lang']) != '') {
+	$requested_lang = preg_replace('/[^a-zA-Z0-9_-]/', '', $_POST['lang']);
+	if (is_file(GSLANGPATH . $requested_lang . '.php')) {
+		$LANG = $requested_lang;
+		$i18n = [];
+		include(GSLANGPATH . $LANG . '.php');
 	}
 }
 
@@ -30,6 +34,12 @@ $random = null;
 $success = false; // success true show message if message
 $fullpath = suggest_site_path();	
 $path_parts = suggest_site_path(true);   
+
+# validate selected admin plugin (preserved from install.php and across reloads)
+$allowed_admin_plugins = ['massiveAdmin.php', 'simplepress.php'];
+$selected_admin_plugin = (isset($_POST['admin_plugin']) && in_array($_POST['admin_plugin'], $allowed_admin_plugins, true))
+	? $_POST['admin_plugin']
+	: 'massiveAdmin.php';
 
 # if the form was submitted, continue
 if(isset($_POST['submitted'])) {
@@ -184,11 +194,19 @@ if(isset($_POST['submitted'])) {
 		$message .= '<br>'. i18n_r('EMAIL_LOGIN') .': <a href="'.$SITEURL.$GSADMIN.'/">'.$SITEURL.$GSADMIN.'/</a></p>';
 		$message .= '<p><em>'. i18n_r('EMAIL_THANKYOU') .' '.$site_full_name.'!</em></p>';
 		$status   = sendmail($EMAIL,$subject,$message);
+
 		# activate default plugins
 		change_plugin('Dashboard.php',true);
 		change_plugin('gsConfigGUI.php',true);
-		change_plugin('massiveAdmin.php',true);
 		change_plugin('UpdateCE.php',true);
+
+		if ($selected_admin_plugin === 'simplepress.php') {
+			change_plugin('simplepress.php',true);
+			change_plugin('massiveAdmin.php',false);
+		} else {
+			change_plugin('massiveAdmin.php',true);
+			change_plugin('simplepress.php',false);
+		}
 
 		# set the login cookie, then redirect user to secure panel
 		create_cookie();
@@ -251,6 +269,7 @@ get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 			<form action="<?php myself(); ?>" method="post" accept-charset="utf-8" >
 				<input name="siteurl" type="hidden" value="<?php echo $fullpath; ?>" />
 				<input name="lang" type="hidden" value="<?php echo $LANG; ?>" />
+				<input name="admin_plugin" type="hidden" value="<?php echo htmlspecialchars($selected_admin_plugin, ENT_QUOTES, 'UTF-8'); ?>" />
 				<p><label for="sitename" ><?php i18n('LABEL_WEBSITE'); ?>:</label><input class="text" id="sitename" name="sitename" type="text" value="<?php if(isset($_POST['sitename'])) { echo $_POST['sitename']; } ?>" /></p>
 				<p><label for="user" ><?php i18n('LABEL_USERNAME'); ?>:</label><input class="text" name="user" id="user" type="text" value="<?php if(isset($_POST['user'])) { echo $_POST['user']; } ?>" /></p>
 				<p><label for="email" ><?php i18n('LABEL_EMAIL'); ?>:</label><input class="text" name="email" id="email" type="email" value="<?php if(isset($_POST['email'])) { echo $_POST['email']; } ?>" /></p>
@@ -313,15 +332,3 @@ get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 <?php get_template('footer'); ?>
 
 <?php } ?>
-
-<!--  create default theme -->
-<?php 
-	if(isset($_POST['continue'])){
-		$folder =GSDATAOTHERPATH.'massiveTheme/';
-		if(!file_exists($folder)){
-			mkdir($folder,0755);
-		}
-
-		file_put_contents($folder.'option.txt',$_POST['theme']);
-	};
-;?>

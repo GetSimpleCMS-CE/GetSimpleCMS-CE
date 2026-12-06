@@ -15,8 +15,24 @@ $kill = '';
 
 # setup inclusions
 $load['plugin'] = true;
-if(isset($_GET['lang'])) {$LANG = $_GET['lang'];}
+if(isset($_GET['lang']) && trim($_GET['lang']) != '') {
+	$LANG = preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['lang']);
+}
 include('inc/common.php');
+
+if(isset($_GET['lang']) && trim($_GET['lang']) != '') {
+	$requested_lang = preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['lang']);
+	if (is_file(GSLANGPATH . $requested_lang . '.php')) {
+		$LANG = $requested_lang;
+		$i18n = [];
+		include(GSLANGPATH . $LANG . '.php');
+	}
+}
+
+$allowed_admin_plugins = ['massiveAdmin.php', 'simplepress.php'];
+$selected_admin_plugin = (isset($_GET['admin_plugin']) && in_array($_GET['admin_plugin'], $allowed_admin_plugins, true))
+	? $_GET['admin_plugin']
+	: 'massiveAdmin.php';
 
 # variable setup
 
@@ -83,12 +99,12 @@ foreach ($filenames as $lfile) {
 }
 
 if (count($lang_array) == 1) {
-	$langs = '<b>'.i18n_r('LANGUAGE').'</b>: &nbsp;<code style="border:1px solid #ccc;background:#f9f9f9;padding:2px;display:inline-block;">'.$lang_array[0].'</code> &nbsp;&nbsp;';
+	$langs = '<b>'.i18n_r('LANGUAGE').'</b>:  <code style="border:1px solid #ccc;background:#f9f9f9;padding:2px;display:inline-block;">'.$lang_array[0].'</code>   ';
 } elseif (count($lang_array) > 1) {
 	sort($lang_array);
 	$count="0"; $sel = ''; 
 	$langs = '<label for="lang" >'.i18n_r('SELECT_LANGUAGE').':</label>';
-	$langs .= '<select name="lang" id="lang" style="width:100%;padding:10px;border:solid 1px #ddd; background:#fff;margin-bottom:5px;" class="text" onchange="window.location=\'install.php?lang=\' + this.value;">';
+	$langs .= '<select name="lang" id="lang" style="width:100%; padding:10px; border:solid 1px #ddd; background:#fff; margin-bottom:5px;" class="text" onchange="var ap = document.getElementById(\'admin_plugin\'); window.location=\'install.php?lang=\' + encodeURIComponent(this.value) + (ap ? \'&admin_plugin=\' + encodeURIComponent(ap.value) : \'\');">';
 	
 	foreach ($lang_array as $larray) {
 		if ($LANG == $larray) { $sel="selected";}
@@ -98,7 +114,7 @@ if (count($lang_array) == 1) {
 	}
 	$langs .= '</select><br />';
 } else {
-	$langs = '<b>'.i18n_r('LANGUAGE').'</b>: &nbsp;<code style="color:red;">'.i18n_r('NONE').'</code> &nbsp;&nbsp;';
+	$langs = '<b>'.i18n_r('LANGUAGE').'</b>:  <code style="color:red;">'.i18n_r('NONE').'</code>   ';
 }
 
 # salt value generation
@@ -292,19 +308,10 @@ get_template('header', $site_full_name.' CE &raquo; '. i18n_r('INSTALLATION') );
 				
 				<div class="clear"></div>
 
-				<label for="theme">Admin Theme</label>
-
-				<select name="theme" style="width:100%;padding:10px;border:solid 1px #ddd; background:#fff;margin-bottom:5px;">
-
-					<?php 
-						$fileOptionCheck = '';
-
-						foreach (glob(GSPLUGINPATH . 'massiveAdmin/theme/*.css') as $style) {
-							$pure = pathinfo($style)['filename'];
-							echo '<option value="' . $pure . '" ' . ($fileOptionCheck == $pure ? 'selected' : '') . '>' . $pure . '</option>';
-						}; 
-					?>
-
+				<label for="admin_plugin"><?php i18n('CHOOSE_ADMIN_THEME_PLUGIN');?>: </label>
+				<select name="admin_plugin" id="admin_plugin" style="width:100%;padding:10px;border:solid 1px #ddd; background:#fff;margin-bottom:5px;">
+					<option value="massiveAdmin.php" <?php echo ($selected_admin_plugin === 'massiveAdmin.php') ? 'selected' : ''; ?>><?php i18n('MASSIVEADMIN');?></option>
+					<option value="simplepress.php" <?php echo ($selected_admin_plugin === 'simplepress.php') ? 'selected' : ''; ?>><?php i18n('SIMPLEPRESS');?></option>
 				</select>
  
 				<p><input class="submit" type="submit" name="continue" value="<?php i18n('CONTINUE_SETUP');?> &raquo;" /></p>
