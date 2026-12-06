@@ -51,5 +51,9 @@ $i18n	= [
 	'lang_No_valid_module'		=> 'Nessun file modulo valido trovato nello zip',
 	'lang_Module_installed'		=> 'Modulo installato con successo',
 	'lang_Could_not_load_db'	=> 'Impossibile caricare il database dei moduli. Verifica che il server possa connettersi a Internet.',
+	
+	'lang_Hide_nav_simplepress' => 'Nascondi la scheda Dashboard nella barra di navigazione dell’amministrazione',
+	'lang_Simplepress_grid_hint' => 'SimplePress è attivo e la sua dashboard utilizza questa griglia. Gestisci le griglie con nome, i widget nascosti e le larghezze personalizzate da SimplePress',
+	'lang_Simplepress_grid_link' => 'Griglie della dashboard →',
 
 ];

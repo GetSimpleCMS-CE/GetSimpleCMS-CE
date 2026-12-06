@@ -51,5 +51,9 @@ $i18n	= [
 	'lang_No_valid_module'		=> 'ZIP内に有効なモジュールファイルが見つかりませんでした',
 	'lang_Module_installed'		=> 'モジュールが正常にインストールされました',
 	'lang_Could_not_load_db'	=> 'モジュールデータベースを読み込めませんでした。サーバーがインターネットに接続できるか確認してください。',
+	
+	'lang_Hide_nav_simplepress' => '管理画面のナビゲーションバーでダッシュボードタブを非表示にする',
+	'lang_Simplepress_grid_hint' => 'SimplePressが有効で、ダッシュボードではこのグリッドが使用されています。名前付きグリッド、非表示ウィジェット、カスタム幅はSimplePressで管理できます',
+	'lang_Simplepress_grid_link' => 'ダッシュボードグリッド →',
 
 ];

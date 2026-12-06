@@ -51,5 +51,9 @@ $i18n = [
 	'lang_No_valid_module'		=> 'Keine gültige Moduldatei in der Zip gefunden',
 	'lang_Module_installed'		=> 'Modul erfolgreich installiert',
 	'lang_Could_not_load_db'	=> 'Moduldatenbank konnte nicht geladen werden. Überprüfen Sie, ob Ihr Server eine Internetverbindung herstellen kann.',
+	
+	'lang_Hide_nav_simplepress' => 'Dashboard-Tab in der Admin-Navigationsleiste ausblenden',
+	'lang_Simplepress_grid_hint' => 'SimplePress ist aktiv und sein Dashboard verwendet dieses Raster. Benannte Raster, ausgeblendete Widgets und benutzerdefinierte Breiten können in SimplePress verwaltet werden',
+	'lang_Simplepress_grid_link' => 'Dashboard-Raster →',
 
 ];

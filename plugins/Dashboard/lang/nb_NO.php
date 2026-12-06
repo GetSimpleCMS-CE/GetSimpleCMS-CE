@@ -51,5 +51,9 @@ $i18n	= [
 	'lang_No_valid_module'		=> 'Ingen gyldig modulfil funnet i zip',
 	'lang_Module_installed'		=> 'Modul installert',
 	'lang_Could_not_load_db'	=> 'Kunne ikke laste moduldatabasen. Sjekk at serveren din kan koble seg til internett.',
+	
+	'lang_Hide_nav_simplepress' => 'Skjul Dashboard-fanen i administrasjonens navigasjonsmeny',
+	'lang_Simplepress_grid_hint' => 'SimplePress er aktiv, og kontrollpanelet bruker dette rutenettet. Administrer navngitte rutenett, skjulte widgeter og egendefinerte bredder i SimplePress',
+	'lang_Simplepress_grid_link' => 'Dashboard-rutenett →',
 
 ];

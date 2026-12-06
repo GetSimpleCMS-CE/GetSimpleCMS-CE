@@ -2,7 +2,7 @@
 /*
  * Plugin Name: SimplePress
  * Description: WordPress-inspired administration theme, dashboard and secure admin toolkit for GetSimple CMS.
- * Version: 6.5.1
+ * Version: 6.8.1
  * Author: SimplePress
  * Author URI: https://getsimple-ce.ovh
  */
@@ -14,7 +14,7 @@ if (!defined('IN_GS')) {
 $sp_plugin_file = basename(__FILE__, '.php');
 $sp_plugin_file = 'simplepress';
 
-define('SP_VERSION', '6.5.1');
+define('SP_VERSION', '6.8.1');
 define('SP_PLUGIN', $sp_plugin_file);
 define('SP_PATH', GSPLUGINPATH . 'simplepress/');
 define('SP_INC', SP_PATH . 'includes/');
@@ -27,6 +27,8 @@ require_once SP_INC . 'security.php';
 require_once SP_INC . 'storage.php';
 
 $sp_modules = [
+    'dashboard_access.php',
+    'dashboard_layout.php',
     'dashboard.php',
     'users.php',
     'settings.php',
@@ -174,6 +176,8 @@ if (!function_exists('wp_simple_admin_tabs')) {
     {
         return [
             'dashboard' => [wp_i18n('TAB_DASHBOARD', 'Dashboard'), 'dashicons-dashboard'],
+            'dashboard-access' => [wp_i18n('TAB_DASHBOARD_ACCESS', 'Dashboard access'), 'dashicons-lock'],
+            'dashboard-layout' => [wp_i18n('TAB_DASHBOARD_LAYOUT', 'Dashboard grids'), 'dashicons-screenoptions'],
             'plugin-repo' => [wp_i18n('TAB_PLUGINS', 'Plugins'), 'dashicons-admin-plugins'],
             'settings' => [wp_i18n('TAB_EDITOR', 'Editor'), 'dashicons-edit-page'],
             'users' => [wp_i18n('TAB_USERS', 'Users'), 'dashicons-admin-users'],
@@ -264,6 +268,8 @@ if (!function_exists('wp_simple_router_view')) {
         $sub = $_GET['sub'] ?? 'dashboard';
         $map = [
             'dashboard' => 'wp_simple_dashboard_view',
+            'dashboard-access' => 'wp_simple_dashboard_access_view',
+            'dashboard-layout' => 'wp_simple_dashboard_layout_view',
             'plugin-repo' => 'wp_simple_plugin_repo_view',
             'settings' => 'wp_simple_settings_view',
             'users' => 'wp_simple_users_view',
@@ -314,6 +320,8 @@ if (!function_exists('sp_register_side_menus')) {
         }
         $menus = [
             ['settings-sidebar', 'SimplePress', 'dashboard', 'simplepress'],
+            ['settings-sidebar', wp_i18n('TAB_DASHBOARD_ACCESS', 'Dashboard access'), 'dashboard-access', 'dashboard-access'],
+            ['settings-sidebar', wp_i18n('TAB_DASHBOARD_LAYOUT', 'Dashboard grids'), 'dashboard-layout', 'dashboard-layout'],
             ['settings-sidebar', wp_i18n('TAB_APPEARANCE', 'Appearance'), 'appearance', 'appearance'],
             ['settings-sidebar', wp_i18n('TAB_USERS', 'Users'), 'users', 'users'],
             ['settings-sidebar', wp_i18n('TAB_HIDDEN', 'Hidden sections'), 'hidden', 'hidden'],
@@ -376,7 +384,7 @@ if (!function_exists('sp_dispatch_early_actions')) {
         if (($_GET['id'] ?? '') !== 'simplepress' || strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
             return;
         }
-        $adminActions = ['wp_save_settings', 'wp_delete_user', 'wp_save_user', 'wp_save_snippets', 'wp_add_menu_link', 'wp_delete_menu_link', 'wp_migrate_domain_submit', 'wp_ssl_submit', 'sp_save_theme', 'sp_save_branding', 'sp_save_login', 'sp_save_frontend', 'sp_install_plugin', 'sp_uninstall_plugin', 'sp_save_gsconfig', 'sp_save_developer'];
+        $adminActions = ['wp_save_settings', 'wp_delete_user', 'wp_save_user', 'wp_save_snippets', 'wp_add_menu_link', 'wp_delete_menu_link', 'wp_migrate_domain_submit', 'wp_ssl_submit', 'sp_save_theme', 'sp_save_branding', 'sp_save_login', 'sp_save_frontend', 'sp_install_plugin', 'sp_uninstall_plugin', 'sp_save_gsconfig', 'sp_save_developer', 'sp_save_dashboard_access', 'sp_save_dashboard_grid'];
         $needsAdmin = false;
         foreach ($adminActions as $key) {
             if (isset($_POST[$key])) { $needsAdmin = true; break; }
@@ -393,6 +401,7 @@ if (!function_exists('sp_dispatch_early_actions')) {
         if (function_exists('wp_simple_handle_account_actions')) { wp_simple_handle_account_actions(); }
         if (function_exists('wp_simple_handle_repo_actions')) { wp_simple_handle_repo_actions(); }
         if (function_exists('wp_simple_handle_tools_actions')) { wp_simple_handle_tools_actions(); }
+        if (function_exists('wp_simple_handle_dashboard_access_actions')) { wp_simple_handle_dashboard_access_actions(); }
     }
 }
 add_action('admin-pre-header', 'sp_dispatch_early_actions', []);

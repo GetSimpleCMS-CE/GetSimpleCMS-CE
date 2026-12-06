@@ -51,5 +51,9 @@ $i18n = [
 	'lang_No_valid_module'		=>	'No se encontró un archivo de módulo válido en el ZIP',
 	'lang_Module_installed'		=>	'Módulo instalado con éxito',
 	'lang_Could_not_load_db'	=>	'No se pudo cargar la base de datos del módulo. Compruebe que su servidor puede conectarse a Internet',
+	
+	'lang_Hide_nav_simplepress' => 'Ocultar la pestaña Escritorio en la barra de navegación de administración',
+	'lang_Simplepress_grid_hint' => 'SimplePress está activo y su panel de control utiliza esta cuadrícula. Gestiona las cuadrículas con nombre, los widgets ocultos y los anchos personalizados desde SimplePress',
+	'lang_Simplepress_grid_link' => 'Cuadrículas del escritorio →',
 
 ];

@@ -52,4 +52,8 @@ $i18n = [
 	'lang_Module_installed'		=>	'Module installed successfully',
 	'lang_Could_not_load_db'	=>	'Could not load module database. Check your server can connect to the internet',
 
+	'lang_Hide_nav_simplepress'	=>	'Hide the Dashboard tab in the admin navbar',
+	'lang_Simplepress_grid_hint' =>	'SimplePress is active and its cockpit keeps this grid. Manage named grids, hidden widgets and custom widths in SimplePress',
+	'lang_Simplepress_grid_link' =>	'Dashboard grids →',
+
 ];

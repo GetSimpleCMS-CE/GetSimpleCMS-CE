@@ -51,5 +51,9 @@ $i18n = [
 	'lang_No_valid_module'	 	=> 'Ingen giltig modulfil hittades i zip',
 	'lang_Module_installed'		=> 'Modul installerades',
 	'lang_Could_not_load_db'	=> 'Kunde inte ladda moduldatabasen. Kontrollera att din server kan ansluta till internet.',
+	
+	'lang_Hide_nav_simplepress' => 'Dölj fliken Dashboard i administrationsmenyn',
+	'lang_Simplepress_grid_hint' => 'SimplePress är aktivt och dess kontrollpanel använder det här rutnätet. Hantera namngivna rutnät, dolda widgetar och anpassade bredder i SimplePress',
+	'lang_Simplepress_grid_link' => 'Dashboard-rutnät →',
 
 ];

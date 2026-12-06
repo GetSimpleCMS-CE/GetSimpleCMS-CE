@@ -51,5 +51,9 @@ $i18n = [
 	'lang_No_valid_module'		=> 'Ingen gyldig modulfil fundet i zip',
 	'lang_Module_installed'		=> 'Modul installeret korrekt',
 	'lang_Could_not_load_db'	=> 'Kunne ikke indlæse moduldatabasen. Kontroller at serveren kan oprette forbindelse til internettet',
+	
+	'lang_Hide_nav_simplepress' => 'Skjul fanen Dashboard i administrationsmenuen',
+	'lang_Simplepress_grid_hint' => 'SimplePress er aktiv, og dets kontrolpanel bruger dette gitter. Administrer navngivne gitre, skjulte widgets og brugerdefinerede bredder i SimplePress',
+	'lang_Simplepress_grid_link' => 'Dashboardgitre →',
 
 ];
