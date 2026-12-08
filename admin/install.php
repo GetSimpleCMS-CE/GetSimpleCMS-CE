@@ -311,7 +311,7 @@ get_template('header', $site_full_name.' CE &raquo; '. i18n_r('INSTALLATION') );
 				<label for="admin_plugin"><?php i18n('CHOOSE_ADMIN_THEME_PLUGIN');?>: </label>
 				<select name="admin_plugin" id="admin_plugin" style="width:100%;padding:10px;border:solid 1px #ddd; background:#fff;margin-bottom:5px;">
 					<option value="massiveAdmin.php" <?php echo ($selected_admin_plugin === 'massiveAdmin.php') ? 'selected' : ''; ?>><?php i18n('MASSIVEADMIN');?></option>
-					<option value="simplepress.php" <?php echo ($selected_admin_plugin === 'simplepress.php') ? 'selected' : ''; ?>><?php i18n('SIMPLEPRESS');?></option>
+					<option value="simplepress.php" <?php echo ($selected_admin_plugin === 'simplepress.php') ? 'selected' : ''; ?>><?php i18n('SIMPLEPRESS');?> (SQLite3)</option>
 				</select>
  
 				<p><input class="submit" type="submit" name="continue" value="<?php i18n('CONTINUE_SETUP');?> &raquo;" /></p>
