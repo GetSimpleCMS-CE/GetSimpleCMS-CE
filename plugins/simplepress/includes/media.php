@@ -2642,7 +2642,7 @@ if (!function_exists('wp_simple_render_upload_page_script')) {
 
                     var directFileUrl = spUploadsBase + encodeURIComponent(name);
                     // Cache-busting dla miniatury
-                    var thumbSrc = isImg ? (spThumbsBase + "thumbsm." + encodeURIComponent(name) + "?v=" + Date.now()) : directFileUrl;
+                    var thumbSrc = isImg ? (spThumbsBase + "thumbnail." + encodeURIComponent(name) + "?v=" + Date.now()) : directFileUrl;
 
                     var delLink = r.querySelector("a.delconfirm, a.delete, a[href*='deletefile']");
                     var delHref = delLink ? delLink.getAttribute("href") : "";
