@@ -304,7 +304,7 @@ function wp_simple_dashboard_view() {
         }
     }
     ?>
-    <?php if (!empty($dash_modules)): ?>
+    <?php if (!empty($dash_modules) || !empty($sp_widget_ids)): ?>
         <link rel="stylesheet" href="<?php echo $SITEURL; ?>plugins/Dashboard/assets/css/gridstack.min.css"/>
     <?php endif; ?>
     <style>
