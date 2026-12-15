@@ -22,7 +22,7 @@ if (isset($_GET['snippet'])) {
 register_plugin(
 	$thisfile, 				//Plugin id
 	'Massive Admin Theme',	//Plugin name
-	'6.6', 				//Plugin version
+	'6.7', 				//Plugin version
 	'Multicolor',			//Plugin author
 	'https://ko-fi.com/multicolorplugins', //author website
 	'Admin theme with new function', //Plugin description
@@ -101,7 +101,7 @@ add_action('theme-footer', 'massivemaintence');
 # mtoper on front website
 if (isset($_COOKIE['GS_ADMIN_USERNAME'])) {
 	$cookie_user_id = _id($_COOKIE['GS_ADMIN_USERNAME']);
-	if (gs_storage_file_exists(GSUSERSPATH . $cookie_user_id . '.xml')) {
+	if (file_exists(GSUSERSPATH . $cookie_user_id . '.xml')) {
 		$datau = getXML(GSUSERSPATH . $cookie_user_id . '.xml');
 		$USR = stripslashes($datau->USR);
 		$HTMLEDITOR = $datau->HTMLEDITOR;

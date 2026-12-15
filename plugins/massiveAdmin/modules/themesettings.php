@@ -16,11 +16,11 @@ echo $SITEURL; ?>plugins/massiveAdmin/css/w3-custom.css">
 	<p class="w3-margin-bottom">
 		<?php
 		$websiteXml = GSDATAOTHERPATH . 'website.xml';
-		if (!gs_storage_file_exists($websiteXml)) {
+		if (!file_exists($websiteXml)) {
 			echo '<b style="color:red">Error: website.xml not found.</b>';
 			return;
 		}
-		$xml = getXML($websiteXml);
+		$xml = simplexml_load_file($websiteXml);
 		if ($xml === false) {
 			echo '<b style="color:red">Error: could not parse website.xml.</b>';
 			return;
@@ -328,7 +328,7 @@ echo $SITEURL; ?>plugins/massiveAdmin/css/w3-custom.css">
 
 	<?php
 	// Add JSON support to the theme editor only once
-	if (!gs_storage_file_exists(GSDATAOTHERPATH . 'jsonsupportadded.txt')) {
+	if (!file_exists(GSDATAOTHERPATH . 'jsonsupportadded.txt')) {
 		$themeEditFile = GSADMINPATH . 'theme-edit.php';
 		if (file_exists($themeEditFile)) {
 			$f = file_get_contents($themeEditFile);
