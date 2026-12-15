@@ -4,8 +4,8 @@
  * Danish Language File
  *
  * Date:		2025.05.05
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators:	Thomasgrumpy, GS Team
  *
  * @package GetSimple
@@ -683,6 +683,22 @@ $i18n = [
 	"SMTP_TEST_BODY"            => "Dette er en testmail fra GetSimple CMS CE. <br>Hvis du har modtaget den, fungerer dine SMTP-indstillinger korrekt.",
 	"SMTP_TEST_SUCCESS"         => "Testmail sendt til %s",
 	"SMTP_TEST_FAILED"          => "Afsendelse mislykkedes. Se fejlfindingsoplysningerne nedenfor for detaljer.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Vælg admin-tema-plugin",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassisk administrationstema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Moderne administrationstema)",
+	
+	"STORAGE_BACKEND"			=> "Lagringssystem",
+	"STORAGE_MODE"				=> "Aktuel lagringstilstand",
+	"STORAGE_XML"				=> "XML-filer (standard, fuld kompatibilitet med plugins)",
+	"STORAGE_SQLITE"			=> "SQLite3-database",
+	"STORAGE_APPLY"				=> "Anvend",
+	"STORAGE_HINT"				=> "Ved skift til SQLite3 bevares en XML-kopi på disken af hensyn til plugin-kompatibilitet. Standardtilstanden med XML sikrer fuld kompatibilitet med alle plugins.",
+	"STORAGE_SWITCHED_SQLITE"	=> "Skiftet til SQLite3. %s filer er overført til databasen.",
+	"STORAGE_SWITCHED_XML"		=> "Skiftet til XML-fillagring.",
+	"STORAGE_ERR_TOKEN"			=> "Ugyldigt sikkerhedstoken.",
+	"STORAGE_ERR_SQLITE"		=> "SQLite3-udvidelsen er ikke tilgængelig.",
+	"STORAGE_ERR_WRITE"			=> "Kunne ikke opdatere gsconfig.php.",
 	
 ];
 

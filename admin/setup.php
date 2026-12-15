@@ -10,13 +10,17 @@
 
 # setup inclusions
 $load['plugin'] = true;
-if(isset($_POST['lang']) && trim($_POST['lang']) != '') { $LANG = $_POST['lang']; }
+if(isset($_POST['lang']) && trim($_POST['lang']) != '') {
+	$LANG = preg_replace('/[^a-zA-Z0-9_-]/', '', $_POST['lang']);
+}
 include('inc/common.php');
 
-if (file_exists('../gsconfig.php')) {
-	$xml = getXML(GSDATAOTHERPATH . 'website.xml');
-	if ($xml && (string)$xml->SITEURL != '') {
-		die("Security Error: Setup has already been completed. Please delete admin/setup.php manually.");
+if(isset($_POST['lang']) && trim($_POST['lang']) != '') {
+	$requested_lang = preg_replace('/[^a-zA-Z0-9_-]/', '', $_POST['lang']);
+	if (is_file(GSLANGPATH . $requested_lang . '.php')) {
+		$LANG = $requested_lang;
+		$i18n = [];
+		include(GSLANGPATH . $LANG . '.php');
 	}
 }
 
@@ -28,9 +32,14 @@ $err = null; // used for errors, show form alow resubmision
 $message = null; // message to show user
 $random = null;
 $success = false; // success true show message if message
-$fullpath = suggest_site_path();
-$path_parts = suggest_site_path(true);
-$storage = (isset($_POST['storage']) && $_POST['storage'] === 'sqlite') ? 'sqlite' : 'xml';
+$fullpath = suggest_site_path();	
+$path_parts = suggest_site_path(true);   
+
+# validate selected admin plugin (preserved from install.php and across reloads)
+$allowed_admin_plugins = ['massiveAdmin.php', 'simplepress.php'];
+$selected_admin_plugin = (isset($_POST['admin_plugin']) && in_array($_POST['admin_plugin'], $allowed_admin_plugins, true))
+	? $_POST['admin_plugin']
+	: 'massiveAdmin.php';
 
 # if the form was submitted, continue
 if(isset($_POST['submitted'])) {
@@ -210,6 +219,15 @@ if(isset($_POST['submitted'])) {
 	}
 }
 
+# the installer is single use: once the site is created, remove install.php and setup.php
+# when this request finishes (not at some later page load)
+if ($success && $kill == '' && !getDef('GSDEBUGINSTALL', true)) {
+	register_shutdown_function(function () {
+		@unlink(GSADMINPATH . 'setup.php');
+		@unlink(GSADMINPATH . 'install.php');
+	});
+}
+
 get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 
 ?>
@@ -265,6 +283,7 @@ get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 			<form action="<?php myself(); ?>" method="post" accept-charset="utf-8" >
 				<input name="siteurl" type="hidden" value="<?php echo $fullpath; ?>" />
 				<input name="lang" type="hidden" value="<?php echo $LANG; ?>" />
+				<input name="admin_plugin" type="hidden" value="<?php echo htmlspecialchars($selected_admin_plugin, ENT_QUOTES, 'UTF-8'); ?>" />
 				<p><label for="sitename" ><?php i18n('LABEL_WEBSITE'); ?>:</label><input class="text" id="sitename" name="sitename" type="text" value="<?php if(isset($_POST['sitename'])) { echo $_POST['sitename']; } ?>" /></p>
 				<p><label for="user" ><?php i18n('LABEL_USERNAME'); ?>:</label><input class="text" name="user" id="user" type="text" value="<?php if(isset($_POST['user'])) { echo $_POST['user']; } ?>" /></p>
 				<p><label for="email" ><?php i18n('LABEL_EMAIL'); ?>:</label><input class="text" name="email" id="email" type="email" value="<?php if(isset($_POST['email'])) { echo $_POST['email']; } ?>" /></p>
@@ -318,7 +337,6 @@ get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 }());
 </script>
 
-				<p><input type="hidden" name="storage" value="<?php echo htmlspecialchars($storage, ENT_QUOTES, 'UTF-8'); ?>" /></p>
 				<p><input class="submit" type="submit" name="submitted" value="<?php i18n('LABEL_INSTALL'); ?>" /></p>
 			</form>
 		</div>
@@ -328,15 +346,3 @@ get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 <?php get_template('footer'); ?>
 
 <?php } ?>
-
-<!--  create default theme -->
-<?php 
-	if(isset($_POST['continue'])){
-		$folder =GSDATAOTHERPATH.'massiveTheme/';
-		if(!file_exists($folder)){
-			mkdir($folder,0755);
-		}
-
-		file_put_contents($folder.'option.txt',$_POST['theme']);
-	};
-;?>

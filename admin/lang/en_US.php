@@ -4,8 +4,8 @@
  * English Language File
  *
  * Date:		2009.09.10
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators: GS Team 
  *
  * @package GetSimple
@@ -684,6 +684,9 @@ $i18n = [
 	"SMTP_TEST_SUCCESS"			=> "Test email sent to %s",
 	"SMTP_TEST_FAILED"			=> "Send failed. Check the debug output below for details.",
 	
+	"CHOOSE_ADMIN_THEME_PLUGIN"	=> "Choose Admin Theme Plugin",
+	"MASSIVEADMIN"				=> "MassiveAdmin (Classic admin theme)",
+	"SIMPLEPRESS"				=> "SimplePress (Modern admin theme)",
 	
 	// Storage backend
 	"STORAGE_BACKEND"			=>	"Storage Backend",
@@ -692,11 +695,12 @@ $i18n = [
 	"STORAGE_SQLITE"			=>	"SQLite3 database",
 	"STORAGE_APPLY"				=>	"Apply",
 	"STORAGE_HINT"				=>	"Switching to SQLite3 keeps an XML mirror on disk for plugin compatibility. Default XML mode preserves full compatibility with all plugins.",
-	"STORAGE_SWITCHED_SQLITE"	=>	"Switched to SQLite3. Migrated %s files into the database.",
-	"STORAGE_SWITCHED_XML"		=>	"Switched to XML file storage.",
+	"STORAGE_SWITCHED_SQLITE"		=>	"Switched to SQLite3. Migrated %s files into the database.",
+	"STORAGE_SWITCHED_XML"			=>	"Switched to XML file storage.",
 	"STORAGE_ERR_TOKEN"			=>	"Invalid security token.",
 	"STORAGE_ERR_SQLITE"			=>	"SQLite3 extension is not available.",
 	"STORAGE_ERR_WRITE"			=>	"Failed to update gsconfig.php.",
+	
 ];
 
 ?>

@@ -4,8 +4,8 @@
  * ملف اللغة العربية
  *
  * التاريخ: 		2009.09.10
- * المراجعة:		2026.06.19
- * الإصدار:			GetSimple 3.3.23 CE
+ * المراجعة:		2026.12.15
+ * الإصدار:			GetSimple 3.3.24 CE
  * المترجمون:		GS Team
  *
  * @package GetSimple
@@ -683,6 +683,22 @@ $i18n = [
 	"SMTP_TEST_BODY"            => "هذه رسالة اختبار من GetSimple CMS CE. <br>إذا وصلتك هذه الرسالة، فإن إعدادات SMTP تعمل بشكل صحيح.",
 	"SMTP_TEST_SUCCESS"         => "تم إرسال رسالة الاختبار إلى %s",
 	"SMTP_TEST_FAILED"          => "فشل الإرسال. تحقق من معلومات التصحيح أدناه لمزيد من التفاصيل.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "اختر إضافة سمة لوحة الإدارة",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (سمة الإدارة الكلاسيكية)",
+	"SIMPLEPRESS" 				=> "SimplePress (سمة الإدارة الحديثة)",
+	
+	"STORAGE_BACKEND"			=> "نظام تخزين البيانات",
+	"STORAGE_MODE"				=> "وضع التخزين الحالي",
+	"STORAGE_XML"				=> "ملفات XML (الافتراضي، توافق كامل مع الإضافات)",
+	"STORAGE_SQLITE"			=> "قاعدة بيانات SQLite3",
+	"STORAGE_APPLY"				=> "تطبيق",
+	"STORAGE_HINT"				=> "عند التبديل إلى SQLite3، يتم الاحتفاظ بنسخة XML على القرص لضمان التوافق مع الإضافات. يحافظ وضع XML الافتراضي على التوافق الكامل مع جميع الإضافات.",
+	"STORAGE_SWITCHED_SQLITE"	=> "تم التبديل إلى SQLite3. تم نقل %s ملفًا إلى قاعدة البيانات.",
+	"STORAGE_SWITCHED_XML"		=> "تم التبديل إلى تخزين ملفات XML.",
+	"STORAGE_ERR_TOKEN"			=> "رمز الأمان غير صالح.",
+	"STORAGE_ERR_SQLITE"		=> "امتداد SQLite3 غير متاح.",
+	"STORAGE_ERR_WRITE"			=> "فشل تحديث gsconfig.php.",
 	
 ];
 

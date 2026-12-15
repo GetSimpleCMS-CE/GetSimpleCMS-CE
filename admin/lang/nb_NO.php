@@ -1,15 +1,11 @@
-
-	 
-	// pages.php
-	"IS_TEMPLATE"				=>	"Template",
-	"IN_MENU"					=>	"In Menu",<?php
+<?php
 
 /**
  * Norwegian Language File
  *
  * Date:		2025.05.05
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators: Thomasgrumpy, GS Team 
  *
  * @package GetSimple
@@ -687,6 +683,22 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Dette er en test-e-post fra GetSimple CMS CE. <br>Hvis du mottok den, fungerer SMTP-innstillingene riktig.",
 	"SMTP_TEST_SUCCESS"			=> "Test-e-post sendt til %s",
 	"SMTP_TEST_FAILED"			=> "Sending mislyktes. Sjekk feilsøkingsutdataene nedenfor for detaljer.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Velg admin-temaplugin",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassisk administrasjonstema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Moderne administrasjonstema)",
+	
+	"STORAGE_BACKEND" 			=> "Lagringssystem",
+	"STORAGE_MODE" 				=> "Gjeldende lagringsmodus",
+	"STORAGE_XML" 				=> "XML-filer (standard, full kompatibilitet med programtillegg)",
+	"STORAGE_SQLITE" 			=> "SQLite3-database",
+	"STORAGE_APPLY" 			=> "Bruk",
+	"STORAGE_HINT" 				=> "Ved bytte til SQLite3 beholdes en XML-kopi på disken for kompatibilitet med programtillegg. Standard XML-modus opprettholder full kompatibilitet med alle programtillegg.",
+	"STORAGE_SWITCHED_SQLITE"	=> "Byttet til SQLite3. %s filer ble migrert til databasen.",
+	"STORAGE_SWITCHED_XML"		=> "Byttet til XML-fillagring.",
+	"STORAGE_ERR_TOKEN"			=> "Ugyldig sikkerhetstoken.",
+	"STORAGE_ERR_SQLITE"		=> "SQLite3-utvidelsen er ikke tilgjengelig.",
+	"STORAGE_ERR_WRITE" 		=> "Kunne ikke oppdatere gsconfig.php.",
 	
 ];
 

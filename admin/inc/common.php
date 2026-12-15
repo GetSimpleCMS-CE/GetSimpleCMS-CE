@@ -305,6 +305,33 @@ function serviceUnavailable(){
 }
 
 /**
+ * Installer lock
+ *
+ * install.php and setup.php must never run on a site that is already installed.
+ * Set GSDEBUGINSTALL to true in gsconfig.php to re-run the installer on purpose.
+ *
+ * @since 3.3.24
+ * @return bool true if website.xml has a SITEURL or any user file exists
+ */
+function gs_site_is_installed(){
+	$websitefile = GSDATAOTHERPATH . 'website.xml';
+	if (file_exists($websitefile)) {
+		$sitedata = getXML($websitefile);
+		if ($sitedata && trim((string) $sitedata->SITEURL) !== '') {
+			return true;
+		}
+	}
+	$userfiles = glob(GSUSERSPATH . '*.xml');
+	return !empty($userfiles);
+}
+
+if (in_array(get_filename_id(), ['install', 'setup'], true) && !getDef('GSDEBUGINSTALL', true) && gs_site_is_installed()) {
+	http_response_code(403);
+	header('Cache-Control: no-store');
+	die('<p><strong>Already installed.</strong> The installer is disabled on an installed site.</p><p><a href="index.php">Go to the admin login</a></p>');
+}
+
+/**
  * Check to make sure site is already installed
  */
 if (get_filename_id() != 'install' && get_filename_id() != 'setup' && get_filename_id() != 'update') {

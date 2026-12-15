@@ -4,8 +4,8 @@
  * Swedish Language File
  *
  * Date:		2025.05.05
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators:	Thomasgrumpy, GS Team
  *
  * @package GetSimple
@@ -683,6 +683,22 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Detta är ett testmeddelande från GetSimple CMS CE. <br>Om du har mottagit det fungerar dina SMTP-inställningar korrekt.",
 	"SMTP_TEST_SUCCESS"			=> "Testmeddelande skickat till %s",
 	"SMTP_TEST_FAILED"			=> "Skickandet misslyckades. Kontrollera felsökningsutdata nedan för mer information.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Välj tillägg för administratörstema",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassiskt administrationstema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Modernt administrationstema)",
+	
+	"STORAGE_BACKEND" 			=> "Lagringssystem",
+	"STORAGE_MODE" 				=> "Aktuellt lagringsläge",
+	"STORAGE_XML" 				=> "XML-filer (standard, full kompatibilitet med tillägg)",
+	"STORAGE_SQLITE" 			=> "SQLite3-databas",
+	"STORAGE_APPLY" 			=> "Tillämpa",
+	"STORAGE_HINT" 				=> "Vid byte till SQLite3 behålls en XML-kopia på disken för kompatibilitet med tillägg. Standardläget XML bevarar full kompatibilitet med alla tillägg.",
+	"STORAGE_SWITCHED_SQLITE" 	=> "Bytte till SQLite3. %s filer migrerades till databasen.",
+	"STORAGE_SWITCHED_XML" 		=> "Bytte till lagring i XML-filer.",
+	"STORAGE_ERR_TOKEN" 		=> "Ogiltig säkerhetstoken.",
+	"STORAGE_ERR_SQLITE" 		=> "SQLite3-tillägget är inte tillgängligt.",
+	"STORAGE_ERR_WRITE" 		=> "Det gick inte att uppdatera gsconfig.php.",
 
 ];
 

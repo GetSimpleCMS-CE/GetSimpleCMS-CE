@@ -4,8 +4,8 @@
  * Dutch Language File
  *
  * Date: 		2009.09.10
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators: GS Team
  *
  * @package GetSimple
@@ -683,6 +683,22 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Dit is een testmail van GetSimple CMS CE. <br>Als u deze heeft ontvangen, werken uw SMTP-instellingen correct.",
 	"SMTP_TEST_SUCCESS"			=> "Testmail verzonden naar %s",
 	"SMTP_TEST_FAILED"			=> "Verzenden mislukt. Controleer de debug-uitvoer hieronder voor details.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Kies admin-them plugin",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassiek beheerthema)",
+	"SIMPLEPRESS" 				=> "SimplePress (Modern beheerthema)",
+	
+	"STORAGE_BACKEND" 			=> "Opslagsysteem",
+	"STORAGE_MODE" 				=> "Huidige opslagmodus",
+	"STORAGE_XML" 				=> "XML-bestanden (standaard, volledige compatibiliteit met plugins)",
+	"STORAGE_SQLITE" 			=> "SQLite3-database",
+	"STORAGE_APPLY" 			=> "Toepassen",
+	"STORAGE_HINT" 				=> "Bij overschakelen naar SQLite3 blijft er een XML-kopie op schijf staan voor compatibiliteit met plugins. De standaard XML-modus behoudt volledige compatibiliteit met alle plugins.",
+	"STORAGE_SWITCHED_SQLITE"	=> "Overgeschakeld naar SQLite3. %s bestanden zijn naar de database gemigreerd.",
+	"STORAGE_SWITCHED_XML"		=> "Overgeschakeld naar opslag in XML-bestanden.",
+	"STORAGE_ERR_TOKEN"			=> "Ongeldig beveiligingstoken.",
+	"STORAGE_ERR_SQLITE"		=> "De SQLite3-extensie is niet beschikbaar.",
+	"STORAGE_ERR_WRITE"			=> "Bijwerken van gsconfig.php is mislukt.",
 	
 ];
 

@@ -4,8 +4,8 @@
  * Japanese Language File
  *
  * Date:		2022-04-24
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators: GS Team 
  *
  * @package GetSimple
@@ -685,6 +685,21 @@ $i18n = [
 	"SMTP_TEST_SUCCESS"			=> "%s にテストメールを送信しました",
 	"SMTP_TEST_FAILED"			=> "送信に失敗しました。詳細は以下のデバッグ出力を確認してください。",
 	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "管理画面のテーマプラグインを選択",
+	"MASSIVEADMIN" 				=> "MassiveAdmin（クラシック管理画面テーマ）",
+	"SIMPLEPRESS" 				=> "SimplePress（モダン管理画面テーマ）",
+	
+	"STORAGE_BACKEND"			=> "ストレージ方式",
+	"STORAGE_MODE"				=> "現在のストレージモード",
+	"STORAGE_XML"				=> "XMLファイル（デフォルト、プラグインとの完全な互換性）",
+	"STORAGE_SQLITE"			=> "SQLite3データベース",
+	"STORAGE_APPLY"				=> "適用",
+	"STORAGE_HINT"				=> "SQLite3に切り替えても、プラグインとの互換性を保つため、XMLミラーがディスク上に保持されます。デフォルトのXMLモードでは、すべてのプラグインとの完全な互換性が維持されます。",
+	"STORAGE_SWITCHED_SQLITE"	=> "SQLite3に切り替えました。%s個のファイルをデータベースに移行しました。",
+	"STORAGE_SWITCHED_XML"		=> "XMLファイルストレージに切り替えました。",
+	"STORAGE_ERR_TOKEN"			=> "セキュリティトークンが無効です。",
+	"STORAGE_ERR_SQLITE"		=> "SQLite3拡張機能が利用できません。",
+	"STORAGE_ERR_WRITE"			=> "gsconfig.phpの更新に失敗しました。",
 ];
 
 ?>

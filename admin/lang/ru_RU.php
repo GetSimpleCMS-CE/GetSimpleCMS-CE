@@ -4,8 +4,8 @@
  * Russian GetSimple CMS
  *
  * Date: 		2023.07.22
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators: GS Team 
  *
  * @package GetSimple
@@ -686,6 +686,22 @@ $i18n = [
 	"SMTP_TEST_BODY"			=> "Это тестовое письмо от GetSimple CMS CE. <br>Если вы его получили, значит настройки SMTP работают корректно.",
 	"SMTP_TEST_SUCCESS"			=> "Тестовое письмо отправлено на %s",
 	"SMTP_TEST_FAILED"			=> "Отправка не удалась. Проверьте отладочный вывод ниже для получения подробностей.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Выберите плагин темы панели управления",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Классическая тема панели управления)",
+	"SIMPLEPRESS" 				=> "SimplePress (Современная тема панели управления)",
+	
+	"STORAGE_BACKEND" 			=> "Система хранения данных",
+	"STORAGE_MODE" 				=> "Текущий режим хранения",
+	"STORAGE_XML" 				=> "XML-файлы (по умолчанию, полная совместимость с плагинами)",
+	"STORAGE_SQLITE" 			=> "База данных SQLite3",
+	"STORAGE_APPLY" 			=> "Применить",
+	"STORAGE_HINT" 				=> "При переходе на SQLite3 XML-копия сохраняется на диске для обеспечения совместимости с плагинами. Режим XML по умолчанию обеспечивает полную совместимость со всеми плагинами.",
+	"STORAGE_SWITCHED_SQLITE" 	=> "Выполнен переход на SQLite3. В базу данных перенесено файлов: %s.",
+	"STORAGE_SWITCHED_XML" 		=> "Выполнен переход на хранение в XML-файлах.",
+	"STORAGE_ERR_TOKEN" 		=> "Недействительный токен безопасности.",
+	"STORAGE_ERR_SQLITE" 		=> "Расширение SQLite3 недоступно.",
+	"STORAGE_ERR_WRITE" 		=> "Не удалось обновить gsconfig.php.",
 
 ];
 

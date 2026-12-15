@@ -4,8 +4,8 @@
  * German Language File / Deutsche Sprachdatei
  *
  * Date: 		2017-06-03
- * Revision:	2026.06.19
- * Version:		GetSimple 3.3.23 CE
+ * Revision:	2026.12.15
+ * Version:		GetSimple 3.3.24 CE
  * Translators: GS Team
  *
  * @package GetSimple
@@ -683,6 +683,22 @@ $i18n = [
 	"SMTP_TEST_BODY"            => "Dies ist eine Test-E-Mail von GetSimple CMS CE. <br>Wenn Sie diese E-Mail erhalten haben, funktionieren Ihre SMTP-Einstellungen korrekt.",
 	"SMTP_TEST_SUCCESS"         => "Test-E-Mail an %s gesendet",
 	"SMTP_TEST_FAILED"          => "Senden fehlgeschlagen. Überprüfen Sie die Debug-Ausgabe unten für weitere Details.",
+	
+	"CHOOSE_ADMIN_THEME_PLUGIN" => "Admin-Theme-Plugin auswählen",
+	"MASSIVEADMIN" 				=> "MassiveAdmin (Klassisches Admin-Theme)",
+	"SIMPLEPRESS" 				=> "SimplePress (Modernes Admin-Theme)",
+	
+	"STORAGE_BACKEND"			=> "Speicher-Backend",
+	"STORAGE_MODE"				=> "Aktueller Speichermodus",
+	"STORAGE_XML"				=> "XML-Dateien (Standard, volle Plugin-Kompatibilität)",
+	"STORAGE_SQLITE"			=> "SQLite3-Datenbank",
+	"STORAGE_APPLY"				=> "Übernehmen",
+	"STORAGE_HINT"				=> "Beim Wechsel zu SQLite3 bleibt eine XML-Kopie auf der Festplatte erhalten, um die Plugin-Kompatibilität sicherzustellen. Der standardmäßige XML-Modus gewährleistet volle Kompatibilität mit allen Plugins.",
+	"STORAGE_SWITCHED_SQLITE"	=> "Zu SQLite3 gewechselt. %s Dateien wurden in die Datenbank übertragen.",
+	"STORAGE_SWITCHED_XML"		=> "Zur XML-Dateispeicherung gewechselt.",
+	"STORAGE_ERR_TOKEN"			=> "Ungültiges Sicherheitstoken.",
+	"STORAGE_ERR_SQLITE"		=> "Die SQLite3-Erweiterung ist nicht verfügbar.",
+	"STORAGE_ERR_WRITE"			=> "gsconfig.php konnte nicht aktualisiert werden.",
 	
 ];
 
