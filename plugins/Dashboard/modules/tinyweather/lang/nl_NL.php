@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'onweer met hagel',
 	'tw_lang_99_Thunderstorm'	=>	'onweer met zware hagel',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Onbekend',
+	'tw_lang_Edit'	=>	'Weerinstellingen',
+	'tw_lang_Modal_Title'	=>	'Weerlocatie',
+	'tw_lang_Close'	=>	'Sluiten',
+	'tw_lang_Save'	=>	'Opslaan',
+	'tw_lang_Saved'	=>	'Opgeslagen!',
+	'tw_lang_Mode'	=>	'Locatiebron',
+	'tw_lang_Mode_manual'	=>	'Handmatige locatie',
+	'tw_lang_Mode_ip'	=>	'Automatisch (IP-adres, kan onnauwkeurig zijn)',
+	'tw_lang_Search'	=>	'Zoek een plaats',
+	'tw_lang_Search_placeholder'	=>	'bijv. New York',
+	'tw_lang_Search_btn'	=>	'Zoeken',
+	'tw_lang_Searching'	=>	'Zoeken...',
+	'tw_lang_No_results'	=>	'Geen plaatsen gevonden.',
+	'tw_lang_Search_error'	=>	'Zoeken mislukt. Probeer het opnieuw.',
+	'tw_lang_Name'	=>	'Weergavenaam',
+	'tw_lang_Latitude'	=>	'Breedtegraad',
+	'tw_lang_Longitude'	=>	'Lengtegraad',
+	'tw_lang_Unit'	=>	'Temperatuureenheid',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Ongeldige coördinaten. De breedtegraad moet tussen -90 en 90 liggen en de lengtegraad tussen -180 en 180.',
+	'tw_lang_Err_save'	=>	'De instellingen konden niet worden opgeslagen. Controleer de maprechten.',
+	'tw_lang_Err_load'	=>	'Weer niet beschikbaar',
+	'tw_lang_Err_loc'	=>	'Locatie niet beschikbaar. Stel deze handmatig in via het tandwielpictogram.',
+	'tw_lang_Geo_lang'	=>	'nl',
+
 ];

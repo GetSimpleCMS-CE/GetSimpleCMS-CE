@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Temporale con grandine',
 	'tw_lang_99_Thunderstorm'	=>	'Temporale con forte grandine',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Sconosciuto',
+	'tw_lang_Edit'	=>	'Impostazioni meteo',
+	'tw_lang_Modal_Title'	=>	'Posizione meteo',
+	'tw_lang_Close'	=>	'Chiudi',
+	'tw_lang_Save'	=>	'Salva',
+	'tw_lang_Saved'	=>	'Salvato!',
+	'tw_lang_Mode'	=>	'Origine della posizione',
+	'tw_lang_Mode_manual'	=>	'Posizione manuale',
+	'tw_lang_Mode_ip'	=>	'Automatica (indirizzo IP, può essere imprecisa)',
+	'tw_lang_Search'	=>	'Cerca un luogo',
+	'tw_lang_Search_placeholder'	=>	'es. New York',
+	'tw_lang_Search_btn'	=>	'Cerca',
+	'tw_lang_Searching'	=>	'Ricerca in corso...',
+	'tw_lang_No_results'	=>	'Nessun luogo trovato.',
+	'tw_lang_Search_error'	=>	'Ricerca non riuscita. Riprova.',
+	'tw_lang_Name'	=>	'Nome visualizzato',
+	'tw_lang_Latitude'	=>	'Latitudine',
+	'tw_lang_Longitude'	=>	'Longitudine',
+	'tw_lang_Unit'	=>	'Unità di temperatura',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Coordinate non valide. La latitudine deve essere compresa tra -90 e 90 e la longitudine tra -180 e 180.',
+	'tw_lang_Err_save'	=>	'Impossibile salvare le impostazioni. Controlla i permessi della cartella.',
+	'tw_lang_Err_load'	=>	'Meteo non disponibile',
+	'tw_lang_Err_loc'	=>	'Posizione non disponibile. Impostala manualmente tramite l\'icona a forma di ingranaggio.',
+	'tw_lang_Geo_lang'	=>	'it',
+
 ];

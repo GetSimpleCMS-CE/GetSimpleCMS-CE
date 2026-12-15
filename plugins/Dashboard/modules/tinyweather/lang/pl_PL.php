@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Burza z gradem',
 	'tw_lang_99_Thunderstorm'	=>	'Burza z silnym gradem',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Nieznane',
+	'tw_lang_Edit'	=>	'Ustawienia pogody',
+	'tw_lang_Modal_Title'	=>	'Lokalizacja pogody',
+	'tw_lang_Close'	=>	'Zamknij',
+	'tw_lang_Save'	=>	'Zapisz',
+	'tw_lang_Saved'	=>	'Zapisano!',
+	'tw_lang_Mode'	=>	'Źródło lokalizacji',
+	'tw_lang_Mode_manual'	=>	'Lokalizacja ręczna',
+	'tw_lang_Mode_ip'	=>	'Automatyczna (adres IP, może być niedokładna)',
+	'tw_lang_Search'	=>	'Wyszukaj miejsce',
+	'tw_lang_Search_placeholder'	=>	'np. New York',
+	'tw_lang_Search_btn'	=>	'Szukaj',
+	'tw_lang_Searching'	=>	'Wyszukiwanie...',
+	'tw_lang_No_results'	=>	'Nie znaleziono miejsc.',
+	'tw_lang_Search_error'	=>	'Wyszukiwanie nie powiodło się. Spróbuj ponownie.',
+	'tw_lang_Name'	=>	'Wyświetlana nazwa',
+	'tw_lang_Latitude'	=>	'Szerokość geograficzna',
+	'tw_lang_Longitude'	=>	'Długość geograficzna',
+	'tw_lang_Unit'	=>	'Jednostka temperatury',
+	'tw_lang_Unit_C'	=>	'Celsjusz ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Nieprawidłowe współrzędne. Szerokość geograficzna musi mieścić się w zakresie od -90 do 90, a długość od -180 do 180.',
+	'tw_lang_Err_save'	=>	'Nie można zapisać ustawień. Sprawdź uprawnienia folderu.',
+	'tw_lang_Err_load'	=>	'Pogoda niedostępna',
+	'tw_lang_Err_loc'	=>	'Lokalizacja niedostępna. Ustaw ją ręcznie za pomocą ikony koła zębatego.',
+	'tw_lang_Geo_lang'	=>	'pl',
+
 ];

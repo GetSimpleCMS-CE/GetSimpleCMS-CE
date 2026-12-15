@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Tordenvejr med hagl',
 	'tw_lang_99_Thunderstorm'	=>	'Tordenvejr med kraftigt hagl',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Ukendt',
+	'tw_lang_Edit'	=>	'Vejrindstillinger',
+	'tw_lang_Modal_Title'	=>	'Vejrets placering',
+	'tw_lang_Close'	=>	'Luk',
+	'tw_lang_Save'	=>	'Gem',
+	'tw_lang_Saved'	=>	'Gemt!',
+	'tw_lang_Mode'	=>	'Placeringskilde',
+	'tw_lang_Mode_manual'	=>	'Manuel placering',
+	'tw_lang_Mode_ip'	=>	'Automatisk (IP-adresse, kan være unøjagtig)',
+	'tw_lang_Search'	=>	'Søg efter et sted',
+	'tw_lang_Search_placeholder'	=>	'f.eks. New York',
+	'tw_lang_Search_btn'	=>	'Søg',
+	'tw_lang_Searching'	=>	'Søger...',
+	'tw_lang_No_results'	=>	'Ingen steder fundet.',
+	'tw_lang_Search_error'	=>	'Søgningen mislykkedes. Prøv igen.',
+	'tw_lang_Name'	=>	'Visningsnavn',
+	'tw_lang_Latitude'	=>	'Breddegrad',
+	'tw_lang_Longitude'	=>	'Længdegrad',
+	'tw_lang_Unit'	=>	'Temperaturenhed',
+	'tw_lang_Unit_C'	=>	'Celsius ',
+	'tw_lang_Unit_F'	=>	'Fahrenheit ',
+	'tw_lang_Err_coords'	=>	'Ugyldige koordinater. Breddegraden skal være mellem -90 og 90 og længdegraden mellem -180 og 180.',
+	'tw_lang_Err_save'	=>	'Indstillingerne kunne ikke gemmes. Kontrollér mappetilladelserne.',
+	'tw_lang_Err_load'	=>	'Vejret er ikke tilgængeligt',
+	'tw_lang_Err_loc'	=>	'Placeringen er ikke tilgængelig. Indstil den manuelt via tandhjulsikonet.',
+	'tw_lang_Geo_lang'	=>	'da',
+
 ];

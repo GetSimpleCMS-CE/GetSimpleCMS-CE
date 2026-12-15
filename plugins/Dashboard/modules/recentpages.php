@@ -3,7 +3,7 @@
  * Module Name: Recent Pages
  * Module ID: recentpages
  * Description: Lists the 10 most recently edited pages.
- * Version: 1.0
+ * Version: 1.1
  * Default W: 8
  * Default H: 4
  */
@@ -20,7 +20,19 @@ $uid = 'rp_' . substr(md5(__FILE__), 0, 6);
 
 $pages_path = GSDATAPAGESPATH;
 $pages = array();
-foreach (glob($pages_path . '*.xml') as $file) {
+
+$rp_show       = 10;
+$rp_candidates = 30;
+
+$rp_files = glob($pages_path . '*.xml') ?: array();
+$rp_mtimes = array();
+foreach ($rp_files as $file) {
+	$rp_mtimes[$file] = (int)@filemtime($file);
+}
+arsort($rp_mtimes);
+$rp_files = array_slice(array_keys($rp_mtimes), 0, $rp_candidates);
+
+foreach ($rp_files as $file) {
 	$xml = @simplexml_load_file($file);
 	if ($xml) {
 		$pages[] = array(
@@ -34,7 +46,7 @@ foreach (glob($pages_path . '*.xml') as $file) {
 usort($pages, function($a, $b) {
 	return strtotime($b['pubDate']) - strtotime($a['pubDate']);
 });
-$recent = array_slice($pages, 0, 10);
+$recent = array_slice($pages, 0, $rp_show);
 ?>
 
 <style>

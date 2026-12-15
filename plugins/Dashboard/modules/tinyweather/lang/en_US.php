@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'Thunderstorm with hail',
 	'tw_lang_99_Thunderstorm'	=>	'Thunderstorm with heavy hail',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'Unknown',
+	'tw_lang_Edit'	=>	'Weather settings',
+	'tw_lang_Modal_Title'	=>	'Weather location',
+	'tw_lang_Close'	=>	'Close',
+	'tw_lang_Save'	=>	'Save',
+	'tw_lang_Saved'	=>	'Saved!',
+	'tw_lang_Mode'	=>	'Location source',
+	'tw_lang_Mode_manual'	=>	'Manual location',
+	'tw_lang_Mode_ip'	=>	'Automatic (IP address, may be inaccurate)',
+	'tw_lang_Search'	=>	'Search for a place',
+	'tw_lang_Search_placeholder'	=>	'e.g. New York',
+	'tw_lang_Search_btn'	=>	'Search',
+	'tw_lang_Searching'	=>	'Searching...',
+	'tw_lang_No_results'	=>	'No places found.',
+	'tw_lang_Search_error'	=>	'Search failed. Please try again.',
+	'tw_lang_Name'	=>	'Display name',
+	'tw_lang_Latitude'	=>	'Latitude',
+	'tw_lang_Longitude'	=>	'Longitude',
+	'tw_lang_Unit'	=>	'Temperature unit',
+	'tw_lang_Unit_C'	=>	'Celsius',
+	'tw_lang_Unit_F'	=>	'Fahrenheit',
+	'tw_lang_Err_coords'	=>	'Invalid coordinates. Latitude must be between -90 and 90 and longitude between -180 and 180.',
+	'tw_lang_Err_save'	=>	'Could not save the settings. Please check the folder permissions.',
+	'tw_lang_Err_load'	=>	'Weather unavailable',
+	'tw_lang_Err_loc'	=>	'Location unavailable. Set it manually via the gear icon.',
+	'tw_lang_Geo_lang'	=>	'en',
+
 ];

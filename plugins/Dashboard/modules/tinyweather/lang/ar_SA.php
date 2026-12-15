@@ -33,4 +33,33 @@ $i18n = [
 	'tw_lang_96_Thunderstorm'	=>	'عاصفة رعدية مع برد',
 	'tw_lang_99_Thunderstorm'	=>	'عاصفة رعدية مع برد كثيف',
 	
+
+	// Location settings (v1.1)
+	'tw_lang_Unknown'	=>	'غير معروف',
+	'tw_lang_Edit'	=>	'إعدادات الطقس',
+	'tw_lang_Modal_Title'	=>	'موقع الطقس',
+	'tw_lang_Close'	=>	'إغلاق',
+	'tw_lang_Save'	=>	'حفظ',
+	'tw_lang_Saved'	=>	'تم الحفظ!',
+	'tw_lang_Mode'	=>	'مصدر الموقع',
+	'tw_lang_Mode_manual'	=>	'موقع يدوي',
+	'tw_lang_Mode_ip'	=>	'تلقائي (عنوان IP، وقد يكون غير دقيق)',
+	'tw_lang_Search'	=>	'ابحث عن مكان',
+	'tw_lang_Search_placeholder'	=>	'مثال: New York',
+	'tw_lang_Search_btn'	=>	'بحث',
+	'tw_lang_Searching'	=>	'جارٍ البحث...',
+	'tw_lang_No_results'	=>	'لم يتم العثور على أماكن.',
+	'tw_lang_Search_error'	=>	'فشل البحث. يرجى المحاولة مرة أخرى.',
+	'tw_lang_Name'	=>	'الاسم المعروض',
+	'tw_lang_Latitude'	=>	'خط العرض',
+	'tw_lang_Longitude'	=>	'خط الطول',
+	'tw_lang_Unit'	=>	'وحدة درجة الحرارة',
+	'tw_lang_Unit_C'	=>	'مئوية  ',
+	'tw_lang_Unit_F'	=>	'فهرنهايت  ',
+	'tw_lang_Err_coords'	=>	'إحداثيات غير صالحة. يجب أن يكون خط العرض بين -90 و90 وخط الطول بين -180 و180.',
+	'tw_lang_Err_save'	=>	'تعذّر حفظ الإعدادات. يرجى التحقق من أذونات المجلد.',
+	'tw_lang_Err_load'	=>	'الطقس غير متاح',
+	'tw_lang_Err_loc'	=>	'الموقع غير متاح. حدّده يدويًا عبر أيقونة الترس.',
+	'tw_lang_Geo_lang'	=>	'ar',
+
 ];
