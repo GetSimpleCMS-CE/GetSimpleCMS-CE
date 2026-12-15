@@ -55,5 +55,8 @@ $i18n = [
 	'lang_Hide_nav_simplepress' => 'Skjul fanen Dashboard i administrationsmenuen',
 	'lang_Simplepress_grid_hint' => 'SimplePress er aktiv, og dets kontrolpanel bruger dette gitter. Administrer navngivne gitre, skjulte widgets og brugerdefinerede bredder i SimplePress',
 	'lang_Simplepress_grid_link' => 'Dashboardgitre →',
+	
+	'lang_Theme'    => 'Tema',
+	'lang_Default'  => 'Standard',
 
 ];

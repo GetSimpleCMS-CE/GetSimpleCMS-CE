@@ -55,5 +55,8 @@ $i18n = [
 	'lang_Hide_nav_simplepress' => 'Ukryj kartę Kokpit na pasku nawigacyjnym panelu administracyjnego',
 	'lang_Simplepress_grid_hint' => 'SimplePress jest aktywny, a jego kokpit korzysta z tej siatki. Zarządzaj nazwanymi siatkami, ukrytymi widżetami i niestandardowymi szerokościami w SimplePress',
 	'lang_Simplepress_grid_link' => 'Siatki kokpitu →',
+	
+	'lang_Theme'    => 'Motyw',
+	'lang_Default'  => 'Domyślny',
 
 ];

@@ -55,5 +55,8 @@ $i18n = [
 	'lang_Hide_nav_simplepress'	=>	'Hide the Dashboard tab in the admin navbar',
 	'lang_Simplepress_grid_hint' =>	'SimplePress is active and its cockpit keeps this grid. Manage named grids, hidden widgets and custom widths in SimplePress',
 	'lang_Simplepress_grid_link' =>	'Dashboard grids →',
+	
+	'lang_Theme'				=>	'Theme',
+	'lang_Default'				=>	'Default',
 
 ];

@@ -1,0 +1,169 @@
+/* =========================================================
+   Ocean Theme - Dashboard Modules
+   ========================================================= */
+:root {
+	/* Edit / Primary Action Buttons (Deep Sea Teal) */
+	--dash-btn-edit-bg: #E0F4F5;
+	--dash-btn-edit-border: #1B9AAA;
+	--dash-btn-edit-color: #147D8B;
+	--dash-btn-edit-fill: #147D8B;
+	--dash-btn-edit-hover-shadow: 0 2px 10px rgba(13, 71, 101, 0.25);
+
+	/* New / Create Buttons (Cobalt Wave) */
+	--dash-btn-new-bg: #E3F0FC;
+	--dash-btn-new-border: #1D6FA5;
+	--dash-btn-new-color: #1D6FA5;
+	--dash-btn-new-fill: #1D6FA5;
+
+	/* View / Link Buttons (Seafoam Aqua) */
+	--dash-btn-view-bg: #D8F5EE;
+	--dash-btn-view-border: #17A388;
+	--dash-btn-view-color: #12856E;
+	--dash-btn-view-fill: #12856E;
+
+	/* Site Overview Cards */
+	--dash-sov-card-bg: #ffffff;
+	--dash-sov-card-border: rgba(29, 111, 165, 0.14);
+	--dash-sov-card-shadow: 0 2px 10px rgba(15, 76, 117, 0.06);
+	--dash-sov-label: #4C6B82;
+
+	/* Card 1: Pages (Cobalt) */
+	--dash-sov-1-bg: #EFF7FD;
+	--dash-sov-1-border: rgba(29, 111, 165, 0.35);
+	--dash-sov-1-color: #1D6FA5;
+	--dash-sov-1-icon-bg: rgba(29, 111, 165, 0.14);
+
+	/* Card 2: Uploads (Lagoon Cyan) */
+	--dash-sov-2-bg: #ECF9FA;
+	--dash-sov-2-border: rgba(27, 154, 170, 0.38);
+	--dash-sov-2-color: #158290;
+	--dash-sov-2-icon-bg: rgba(27, 154, 170, 0.15);
+
+	/* Card 3: Users (Seafoam) */
+	--dash-sov-3-bg: #EDF9F6;
+	--dash-sov-3-border: rgba(23, 163, 136, 0.35);
+	--dash-sov-3-color: #138A73;
+	--dash-sov-3-icon-bg: rgba(23, 163, 136, 0.15);
+}
+
+/* ── Site Overview Cards ───────────────────────────────── */
+[id^="sov_"] .sov-card {
+	background: var(--dash-sov-card-bg) !important;
+	border: 1px solid var(--dash-sov-card-border) !important;
+	box-shadow: var(--dash-sov-card-shadow) !important;
+}
+[id^="sov_"] .sov-card::before {
+	display: none !important;
+}
+[id^="sov_"] .sov-label {
+	color: var(--dash-sov-label) !important;
+	opacity: 1 !important;
+	font-weight: 600 !important;
+}
+
+[id^="sov_"] .sov-card:nth-child(1) {
+	background: var(--dash-sov-1-bg) !important;
+	border: 1px solid var(--dash-sov-1-border) !important;
+	color: var(--dash-sov-1-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(1) .sov-icon {
+	background: var(--dash-sov-1-icon-bg) !important;
+	color: var(--dash-sov-1-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(1) .sov-icon svg {
+	fill: var(--dash-sov-1-color) !important;
+}
+
+[id^="sov_"] .sov-card:nth-child(2) {
+	background: var(--dash-sov-2-bg) !important;
+	border: 1px solid var(--dash-sov-2-border) !important;
+	color: var(--dash-sov-2-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(2) .sov-icon {
+	background: var(--dash-sov-2-icon-bg) !important;
+	color: var(--dash-sov-2-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(2) .sov-icon svg {
+	fill: none !important;
+	color: var(--dash-sov-2-color) !important;
+}
+
+[id^="sov_"] .sov-card:nth-child(3) {
+	background: var(--dash-sov-3-bg) !important;
+	border: 1px solid var(--dash-sov-3-border) !important;
+	color: var(--dash-sov-3-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(3) .sov-icon {
+	background: var(--dash-sov-3-icon-bg) !important;
+	color: var(--dash-sov-3-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(3) .sov-icon svg {
+	fill: var(--dash-sov-3-color) !important;
+}
+
+/* ── Edit / Action Buttons ─────────────────────────────── */
+[id^="ccat_"] .ccat-btn,
+[id^="dond_"] .dond-btn,
+[id^="itg_"] .itg-btn-edit,
+[id^="gal_"] .gal-btn,
+[id^="nc_"] .nc-mod-btn,
+[id^="nm_"] .nm-btn,
+[id^="rp_"] .dash-rp-btn-edit,
+[id^="sbp_"] .sb-btn,
+[id^="vcp_"] .vcp-btn {
+	background: var(--dash-btn-edit-bg) !important;
+	border: 1px solid var(--dash-btn-edit-border) !important;
+	color: var(--dash-btn-edit-color) !important;
+}
+
+[id^="ccat_"] .ccat-btn:hover,
+[id^="dond_"] .dond-btn:hover,
+[id^="itg_"] .itg-btn-edit:hover,
+[id^="gal_"] .gal-btn:hover,
+[id^="nc_"] .nc-mod-btn:hover,
+[id^="nm_"] .nm-btn:hover,
+[id^="rp_"] .dash-rp-btn-edit:hover,
+[id^="sbp_"] .sb-btn:hover,
+[id^="vcp_"] .vcp-btn:hover {
+	box-shadow: var(--dash-btn-edit-hover-shadow) !important;
+}
+
+[id^="ccat_"] .ccat-btn svg path,
+[id^="dond_"] .dond-btn svg path,
+[id^="itg_"] .itg-btn-edit svg path,
+[id^="gal_"] .gal-btn svg path,
+[id^="nc_"] .nc-mod-btn svg path,
+[id^="nm_"] .nm-btn svg path,
+[id^="rp_"] .dash-rp-btn-edit svg path,
+[id^="sbp_"] .sb-btn svg path,
+[id^="vcp_"] .vcp-btn svg path {
+	fill: var(--dash-btn-edit-fill) !important;
+}
+
+/* ── New / Create Buttons ──────────────────────────────── */
+[id^="ccat_"] a.ccat-btn-new,
+[id^="dond_"] a.dond-btn-new,
+[id^="itg_"] a.itg-btn-new,
+[id^="nc_"] a.nc-mod-btn.nc-mod-btn-new,
+[id^="nm_"] a.nm-btn-new,
+[id^="sbp_"] a.sb-btn.sb-btn-new,
+[id^="vcp_"] .vcp-btn-new,
+[id^="gscc_"] a.gscc-dash-btn-view,
+[id^="tld_"] a.tld-link {
+	background: var(--dash-btn-new-bg) !important;
+	border: 1px solid var(--dash-btn-new-border) !important;
+	color: var(--dash-btn-new-color) !important;
+}
+
+/* ── View Buttons ──────────────────────────────────────── */
+[id^="rp_"] .dash-rp-btn-view {
+	background: var(--dash-btn-view-bg) !important;
+	border: 1px solid var(--dash-btn-view-border) !important;
+	color: var(--dash-btn-view-color) !important;
+}
+[id^="rp_"] .dash-rp-btn-view:hover {
+	box-shadow: var(--dash-btn-edit-hover-shadow) !important;
+}
+[id^="rp_"] .dash-rp-btn-view svg path {
+	fill: var(--dash-btn-view-fill) !important;
+}

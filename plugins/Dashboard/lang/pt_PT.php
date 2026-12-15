@@ -55,5 +55,8 @@ $i18n	= [
 	'lang_Hide_nav_simplepress' => 'Ocultar o separador Painel na barra de navegação da administração',
 	'lang_Simplepress_grid_hint' => 'O SimplePress está ativo e o respetivo painel utiliza esta grelha. Gira grelhas com nome, widgets ocultos e larguras personalizadas no SimplePress',
 	'lang_Simplepress_grid_link' => 'Grelhas do painel →',
+	
+	'lang_Theme'    => 'Tema',
+	'lang_Default'  => 'Predefinição',
 
 ];

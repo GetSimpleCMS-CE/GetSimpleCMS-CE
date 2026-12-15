@@ -55,5 +55,8 @@ $i18n = [
 	'lang_Hide_nav_simplepress' => 'Dölj fliken Dashboard i administrationsmenyn',
 	'lang_Simplepress_grid_hint' => 'SimplePress är aktivt och dess kontrollpanel använder det här rutnätet. Hantera namngivna rutnät, dolda widgetar och anpassade bredder i SimplePress',
 	'lang_Simplepress_grid_link' => 'Dashboard-rutnät →',
+	
+	'lang_Theme'    => 'Tema',
+	'lang_Default'  => 'Standard',
 
 ];

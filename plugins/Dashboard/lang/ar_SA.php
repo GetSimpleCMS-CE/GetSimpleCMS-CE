@@ -55,5 +55,8 @@ $i18n = [
 	'lang_Hide_nav_simplepress' => 'إخفاء علامة تبويب لوحة التحكم في شريط التنقل الإداري',
 	'lang_Simplepress_grid_hint' => 'SimplePress نشط وتحتفظ لوحة التحكم الخاصة به بهذه الشبكة. يمكنك إدارة الشبكات المسماة والأدوات المخفية والعروض المخصصة من خلال SimplePress',
 	'lang_Simplepress_grid_link' => 'شبكات لوحة التحكم ←',
+	
+	'lang_Theme'    => 'السمة',
+	'lang_Default'  => 'افتراضي',
 
 ];

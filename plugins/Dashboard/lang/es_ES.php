@@ -55,5 +55,8 @@ $i18n = [
 	'lang_Hide_nav_simplepress' => 'Ocultar la pestaña Escritorio en la barra de navegación de administración',
 	'lang_Simplepress_grid_hint' => 'SimplePress está activo y su panel de control utiliza esta cuadrícula. Gestiona las cuadrículas con nombre, los widgets ocultos y los anchos personalizados desde SimplePress',
 	'lang_Simplepress_grid_link' => 'Cuadrículas del escritorio →',
+	
+	'lang_Theme'    => 'Tema',
+	'lang_Default'  => 'Predeterminado',
 
 ];
