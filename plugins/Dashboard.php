@@ -3,13 +3,45 @@ if (!defined('IN_GS')) { die('You cannot load this page directly.'); }
 
 $Dashboard = basename(__FILE__, ".php");
 
+// -------------------------------------------------------
+// Language loader (handles mid-request $LANG switches)
+// -------------------------------------------------------
+function dash_load_i18n() {
+	global $LANG, $i18n;
+	static $loaded_lang = null;
+
+	$plugin = basename(__FILE__, '.php');
+	$current_lang = isset($LANG) ? (string)$LANG : 'en_US';
+
+	if ($loaded_lang === $current_lang && isset($i18n[$plugin . '/lang_Title'])) {
+		return;
+	}
+
+	// Remove previously merged keys for this plugin so i18n_merge can overwrite them
+	if (is_array($i18n)) {
+		$prefix = $plugin . '/';
+		$len = strlen($prefix);
+		foreach (array_keys($i18n) as $k) {
+			if (strncmp($k, $prefix, $len) === 0) {
+				unset($i18n[$k]);
+			}
+		}
+	}
+
+	i18n_merge($plugin) || i18n_merge($plugin, 'en_US');
+	// Ensure any keys missing in a partial translation still fall back to en_US
+	i18n_merge($plugin, 'en_US');
+
+	$loaded_lang = $current_lang;
+}
+
 # add in this plugin's language file
-i18n_merge($Dashboard) || i18n_merge($Dashboard, 'en_US');
+dash_load_i18n();
 
 register_plugin(
 	$Dashboard,
 	'Dashboard',
-	'1.5',
+	'1.6',
 	'risingisland',
 	'https://www.getsimple-ce.ovh/',
 	'Customizable admin dashboard shown after login.',
@@ -33,8 +65,7 @@ function dash_get_modules() {
 			'Default W'   => '4',
 			'Default H'   => '2',
 		);
-		// Module headers sit at the top of the file, so read only the first 4 KB
-		// instead of the whole file (tinyweather.php alone is ~90 KB).
+		// Read only the first 4 KB instead of the whole file.
 		$contents = '';
 		$fh = @fopen($file, 'rb');
 		if ($fh) {
@@ -52,6 +83,41 @@ function dash_get_modules() {
 		}
 	}
 	return $modules;
+}
+
+// -------------------------------------------------------
+// Theme scanner & active theme URL helper
+// -------------------------------------------------------
+function dash_get_themes() {
+	$theme_path = GSPLUGINPATH . 'Dashboard/themes/';
+	$themes = array();
+	if (!is_dir($theme_path)) return $themes;
+	$files = glob($theme_path . '*.css');
+	if ($files) {
+		sort($files, SORT_NATURAL | SORT_FLAG_CASE);
+		foreach ($files as $file) {
+			$slug = basename($file, '.css');
+			if ($slug !== '' && preg_match('/^[a-zA-Z0-9_-]+$/', $slug)) {
+				$label = ucwords(str_replace(array('-', '_'), ' ', $slug));
+				$themes[$slug] = $label;
+			}
+		}
+	}
+	return $themes;
+}
+
+function dash_get_active_theme_url() {
+	global $SITEURL;
+	$layout = dash_get_layout();
+	$theme  = isset($layout['theme']) ? (string)$layout['theme'] : '';
+	if ($theme === '' || !preg_match('/^[a-zA-Z0-9_-]+$/', $theme)) {
+		return '';
+	}
+	$file = GSPLUGINPATH . 'Dashboard/themes/' . $theme . '.css';
+	if (!is_file($file)) {
+		return '';
+	}
+	return $SITEURL . 'plugins/Dashboard/themes/' . $theme . '.css';
 }
 
 // -------------------------------------------------------
@@ -73,10 +139,25 @@ function dash_get_layout() {
 function dash_save_layout($data) {
 	$dir = GSDATAOTHERPATH . 'dashboard/';
 	if (!is_dir($dir)) mkdir($dir, 0755, true);
-	// Keep the navbar preference when a caller only sends enabled/grid.
+	$current = dash_get_layout();
+	// Keep the navbar preferences when a caller only sends enabled/grid.
 	if (!isset($data['hide_nav_simplepress'])) {
-		$current = dash_get_layout();
 		$data['hide_nav_simplepress'] = !empty($current['hide_nav_simplepress']) ? 1 : 0;
+	} else {
+		$data['hide_nav_simplepress'] = !empty($data['hide_nav_simplepress']) ? 1 : 0;
+	}
+	if (!isset($data['hide_sp_nav'])) {
+		$data['hide_sp_nav'] = !empty($current['hide_sp_nav']) ? 1 : 0;
+	} else {
+		$data['hide_sp_nav'] = !empty($data['hide_sp_nav']) ? 1 : 0;
+	}
+	// Keep or sanitize the selected color theme.
+	if (!isset($data['theme'])) {
+		$data['theme'] = isset($current['theme']) ? $current['theme'] : '';
+	} else {
+		$theme = (string)$data['theme'];
+		$themes = dash_get_themes();
+		$data['theme'] = isset($themes[$theme]) ? $theme : '';
 	}
 	file_put_contents(dash_layout_file(), json_encode($data));
 }
@@ -90,9 +171,29 @@ function dash_hide_nav_with_simplepress() {
 	return !empty($layout['hide_nav_simplepress']);
 }
 
-// Only administrators may change the global layout or install modules.
+function dash_hide_simplepress_nav() {
+	$layout = dash_get_layout();
+	return !empty($layout['hide_sp_nav']);
+}
+
+// Only authenticated administrators may change the global layout or install modules.
 function dash_can_manage() {
-	return !function_exists('sp_is_administrator') || sp_is_administrator();
+	if (!function_exists('cookie_check') || !cookie_check()) {
+		return false;
+	}
+	if (function_exists('sp_is_administrator') && !sp_is_administrator()) {
+		return false;
+	}
+	return true;
+}
+
+function dash_verify_nonce() {
+	$nonce = isset($_POST['nonce']) ? (string)$_POST['nonce'] : '';
+	if ($nonce === '' || !function_exists('check_nonce') || !check_nonce($nonce, 'dash_admin', 'Dashboard.php')) {
+		header('Content-Type: application/json');
+		echo json_encode(array('status' => 'error', 'message' => 'Invalid or missing security token.'));
+		exit();
+	}
 }
 
 function dash_deny_manage() {
@@ -105,10 +206,11 @@ function dash_deny_manage() {
 // Include i18n for Modules
 // -------------------------------------------------------
 function dash_module_i18n($module_id) {
-    i18n_merge('Dashboard/modules/' . $module_id)
-        || i18n_merge('Dashboard/modules/' . $module_id, 'en_US');
-    $prefix = 'Dashboard/modules/' . $module_id . '/';
-    return function($key) use ($prefix) { return i18n_r($prefix . $key); };
+	i18n_merge('Dashboard/modules/' . $module_id)
+		|| i18n_merge('Dashboard/modules/' . $module_id, 'en_US');
+	i18n_merge('Dashboard/modules/' . $module_id, 'en_US');
+	$prefix = 'Dashboard/modules/' . $module_id . '/';
+	return function($key) use ($prefix) { return i18n_r($prefix . $key); };
 }
 
 // -------------------------------------------------------
@@ -122,6 +224,7 @@ function dash_page_type() {
 add_action('nav-tab', 'dash_nav_tab');
 if (!function_exists('dash_nav_tab')) {
 	function dash_nav_tab() {
+		dash_load_i18n();
 		if (function_exists('sp_dashboard_can_access') && !sp_dashboard_can_access()) {
 			return;
 		}
@@ -142,6 +245,7 @@ if (!function_exists('dash_nav_tab')) {
 add_action('settings-sidebar', 'dash_settings_menu');
 if (!function_exists('dash_settings_menu')) {
 	function dash_settings_menu() {
+		dash_load_i18n();
 		if (function_exists('sp_is_administrator') && !sp_is_administrator()) {
 			return;
 		}
@@ -151,10 +255,39 @@ if (!function_exists('dash_settings_menu')) {
 
 add_action('header', 'dash_reorder_tab');
 
+add_action('header', 'dash_hide_simplepress_nav_css');
+if (!function_exists('dash_hide_simplepress_nav_css')) {
+	function dash_hide_simplepress_nav_css() {
+		if (!dash_simplepress_active() || !dash_hide_simplepress_nav()) {
+			return;
+		}
+		echo '<style type="text/css">.wrapper .nav li.wp-menu-simplepress { display: none !important; }</style>' . "\n";
+	}
+}
+
+add_action('footer', 'dash_inject_simplepress_theme');
+if (!function_exists('dash_inject_simplepress_theme')) {
+	function dash_inject_simplepress_theme() {
+		if (!dash_simplepress_active()) return;
+		$isSpDash = (
+			isset($_GET['id']) &&
+			$_GET['id'] === 'simplepress' &&
+			(!isset($_GET['sub']) || $_GET['sub'] === '' || $_GET['sub'] === 'dashboard')
+		);
+		if (!$isSpDash) return;
+
+		$themeUrl = dash_get_active_theme_url();
+		if ($themeUrl !== '') {
+			echo '<link rel="stylesheet" href="' . htmlspecialchars($themeUrl) . '"/>' . "\n";
+		}
+	}
+}
+
 add_action('successful-login-end', 'dash_login_redirect');
 
 if (isset($_POST['dash_save_layout']) && isset($_POST['layout'])) {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
 	$raw  = stripslashes($_POST['layout']);
 	$data = json_decode($raw, true);
 	if (is_array($data)) {
@@ -170,6 +303,8 @@ if (isset($_POST['dash_save_layout']) && isset($_POST['layout'])) {
 
 if (isset($_POST['dash_load_mstore'])) {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
+	dash_load_i18n();
 	require_once(GSPLUGINPATH . 'Dashboard/classes/ModuleInstaller.php');
 	header('Content-Type: application/json');
 	ob_start();
@@ -180,6 +315,7 @@ if (isset($_POST['dash_load_mstore'])) {
 }
 
 if (isset($_POST['dash_load_modules'])) {
+	if (!dash_can_manage()) dash_deny_manage();
 	header('Content-Type: application/json');
 	echo json_encode(array('status' => 'ok', 'modules' => dash_get_modules()));
 	exit();
@@ -187,6 +323,8 @@ if (isset($_POST['dash_load_modules'])) {
 
 if (isset($_POST['dash_install_module'])) {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
+	dash_load_i18n();
 	require_once(GSPLUGINPATH . 'Dashboard/classes/ModuleInstaller.php');
 	ModuleInstaller::install();
 	exit();
@@ -205,8 +343,8 @@ function dash_login_redirect() {
 			echo '<script type="text/javascript">window.location.href="' . $SITEURL . 'admin/pages.php";</script>';
 			exit();
 		}
-		if (function_exists('sp_admin_url')) {
-			// The merged cockpit lives in SimplePress.
+		if (function_exists('sp_admin_url') && !dash_hide_simplepress_nav()) {
+			// Use the SimplePress cockpit unless its navbar tab is hidden.
 			echo '<script type="text/javascript">window.location.href="' . $SITEURL . 'admin/' . sp_admin_url('dashboard') . '";</script>';
 			exit();
 		}
@@ -250,6 +388,7 @@ function dash_router() {
 
 function dash_handle_save() {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
 	$raw = isset($_POST['layout']) ? $_POST['layout'] : '{}';
 	$data = json_decode(stripslashes($raw), true);
 	if (is_array($data)) {
@@ -266,6 +405,7 @@ function dash_handle_save() {
 // -------------------------------------------------------
 function dash_main() {
 	global $SITEURL, $USR;
+	dash_load_i18n();
 
 	if (function_exists('sp_dashboard_can_access') && !sp_dashboard_can_access()) {
 		if (function_exists('sp_redirect') && function_exists('sp_admin_url')) {
@@ -306,7 +446,8 @@ function dash_main() {
 		if (isset($item['id'])) $positions[$item['id']] = $item;
 	}
 
-	$modules = dash_get_modules();
+	$modules  = dash_get_modules();
+	$themeUrl = dash_get_active_theme_url();
 	?>
 	<link rel="stylesheet" href="<?php echo $SITEURL ?>plugins/Dashboard/assets/css/gridstack.min.css"/>
 	<link rel="stylesheet" href="<?php echo $SITEURL ?>plugins/Dashboard/assets/css/pure-min.css"/>
@@ -324,37 +465,17 @@ function dash_main() {
 			border-radius: 4px;
 			padding: 12px;
 			overflow: auto;
-			/* Scrollbar styling */
-			scrollbar-width: thin;
-			scrollbar-color: #4E98FF #f5f5f5;
+			/* Hide scrollbars while keeping scroll functionality */
+			-ms-overflow-style: none;
+			scrollbar-width: none;
 		}
 		.grid-stack-item-content::-webkit-scrollbar {
-			width: 5px;
-			height: 5px;
-		}
-		.grid-stack-item-content::-webkit-scrollbar-track {
-			background: #f5f5f5;
-			border-radius: 3px;
-		}
-		.grid-stack-item-content::-webkit-scrollbar-thumb {
-			background: #4E98FF;
-			border-radius: 3px;
-		}
-		.grid-stack-item-content::-webkit-scrollbar-thumb:hover {
-			background: #aaa;
+			display: none;
 		}
 		.main-dash h3{
 			font-family: Arial, Helvetica, sans-serif;
 			font-style: normal; 
 			font-weight: 600 !important;
-		}
-		
-		.grid-stack-item-content {
-			background: #fff;
-			border: 1px solid #ddd;
-			border-radius: 4px;
-			padding: 12px;
-			overflow: auto;
 		}
 		.gs-module-title {
 			/*font-weight: 600;
@@ -389,6 +510,7 @@ function dash_main() {
 			vertical-align:middle;
 		}
 		ul.nav.dashboard li#nav_Dashboard.plugin_tab a.current span svg path{fill:#4A7CF7}
+		.wrapper table tr { transition: none; }
 	</style>
 
 	<div class="bodycontent main-dash">
@@ -412,7 +534,7 @@ function dash_main() {
 			</header>
 
 			<?php if (empty($enabled)): ?>
-				<p style="color:#888;">No modules are enabled. Visit <a href="load.php?id=Dashboard&dashboard-settings">Dashboard Settings</a> to add some.</p>
+				<p style="color:#888;"><?php echo i18n_r('Dashboard/lang_No_modules_enabled'); ?></p>
 			<?php else: ?>
 				<div class="grid-stack">
 				<?php foreach ($enabled as $id):
@@ -437,6 +559,10 @@ function dash_main() {
 			<?php endif; ?>
 		</div>
 	</div>
+
+	<?php if ($themeUrl !== ''): ?>
+	<link rel="stylesheet" href="<?php echo htmlspecialchars($themeUrl); ?>"/>
+	<?php endif; ?>
 
 	<script src="<?php echo $SITEURL ?>plugins/Dashboard/assets/js/svg-loader.min.js" async></script>
 	<script src="<?php echo $SITEURL ?>plugins/Dashboard/assets/js/gridstack-all.js"></script>
@@ -491,7 +617,7 @@ function dash_main() {
 		return `<svg data-src="<?php echo $SITEURL ?>plugins/Dashboard/assets/img/lateIcon.svg" style="vertical-align:middle; width:36px; height:36px;"></svg>`;
 	}
 
-	function toolateIcon() {
+	function tooearlyIcon() {
 		return `<svg data-src="<?php echo $SITEURL ?>plugins/Dashboard/assets/img/tooearlyIcon.svg" style="vertical-align:middle; width:36px; height:36px;"></svg>`;
 	}
 
@@ -522,15 +648,19 @@ function dash_main() {
 // -------------------------------------------------------
 function dash_settings() {
 	global $SITEURL;
+	dash_load_i18n();
 
 	if (function_exists('sp_require_admin')) {
 		sp_require_admin();
 	}
 
 	$modules = dash_get_modules();
+	$themes  = dash_get_themes();
 	$layout  = dash_get_layout();
 	$enabled = isset($layout['enabled']) ? $layout['enabled'] : array();
 	$grid	= isset($layout['grid'])	? $layout['grid']	: array();
+	$theme   = isset($layout['theme'])   ? (string)$layout['theme'] : '';
+	$dashNonce = function_exists('get_nonce') ? get_nonce('dash_admin', 'Dashboard.php') : '';
 
 	$positions = array();
 	foreach ($grid as $item) {
@@ -618,7 +748,8 @@ function dash_settings() {
 		#dash-save-status { margin-left: 12px; font-size: 14px; color: #28a745; font-weight:600; }
 		.gs-settings-hint { font-size: 12px; color: #888; margin-bottom: 10px; }
 		#dash-settings-grid {border: #7EACDA solid 1px; border-radius: 5px;}
-		.dash-nav-option {
+		.dash-nav-option,
+		.dash-theme-option {
 			background: #f8f9fb;
 			border: 1px solid #e0e0e0;
 			border-radius: 4px;
@@ -626,8 +757,17 @@ function dash_settings() {
 			margin-bottom: 18px;
 			font-size: 13px;
 		}
-		.dash-nav-option label { font-weight: 600; }
+		.dash-nav-option label,
+		.dash-theme-option label { font-weight: 600; padding-bottom: 10px; }
 		.dash-nav-option .gs-settings-hint { margin: 4px 0 0 22px; }
+		.dash-theme-option select {
+			margin-left: 8px;
+			padding: 4px 10px;
+			font-size: 13px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			background: #fff;
+		}
 	</style>
 
 	<div class="bodycontent">
@@ -648,9 +788,13 @@ function dash_settings() {
 				
 				<?php if (dash_simplepress_active()): ?>
 				<div class="dash-nav-option">
-					<label>
+					<label style="display:block; padding-bottom:6px;">
 						<input type="checkbox" id="dash-hide-nav" <?php echo dash_hide_nav_with_simplepress() ? 'checked' : ''; ?>>
 						<?php echo i18n_r('Dashboard/lang_Hide_nav_simplepress'); ?>
+					</label>
+					<label style="display:block; padding-bottom:6px;">
+						<input type="checkbox" id="dash-hide-sp-nav" <?php echo dash_hide_simplepress_nav() ? 'checked' : ''; ?>>
+						<?php echo i18n_r('Dashboard/lang_Hide_sp_nav'); ?>
 					</label>
 					<p class="gs-settings-hint">
 						<?php echo i18n_r('Dashboard/lang_Simplepress_grid_hint'); ?>
@@ -658,6 +802,18 @@ function dash_settings() {
 					</p>
 				</div>
 				<?php endif; ?>
+
+				<div class="dash-theme-option">
+					<label for="dash-theme-select"><?php echo i18n_r('Dashboard/lang_Theme'); ?>:</label>
+					<select id="dash-theme-select">
+						<option value=""><?php echo i18n_r('Dashboard/lang_Default'); ?></option>
+						<?php foreach ($themes as $slug => $label): ?>
+							<option value="<?php echo htmlspecialchars($slug); ?>" <?php echo ($theme === $slug) ? 'selected' : ''; ?>>
+								<?php echo htmlspecialchars($label); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
 
 				<?php if (empty($modules)): ?>
 					<p style="color:#888;"><?php echo i18n_r("Dashboard/lang_No_modules_found");?> <code>plugins/Dashboard/modules/</code>.</p>
@@ -714,6 +870,7 @@ function dash_settings() {
 	<script src="<?php echo $SITEURL ?>plugins/Dashboard/assets/js/gridstack-all.js"></script>
 	<script>
 	var grid = GridStack.init({ cellHeight: 80, margin: 6 }, '#dash-settings-grid');
+	var dashNonce = <?php echo json_encode($dashNonce); ?>;
 
 	// All module metadata
 	var allModules = <?php echo json_encode($modules); ?>;
@@ -761,10 +918,14 @@ function dash_settings() {
 			return { id: n.id, x: n.x, y: n.y, w: n.w, h: n.h };
 		});
 		var hideNavEl = document.getElementById('dash-hide-nav');
+		var hideSpNavEl = document.getElementById('dash-hide-sp-nav');
+		var themeEl = document.getElementById('dash-theme-select');
 		var payload = JSON.stringify({
 			enabled: enabledIds,
 			grid: gridData,
-			hide_nav_simplepress: (hideNavEl && hideNavEl.checked) ? 1 : 0
+			hide_nav_simplepress: (hideNavEl && hideNavEl.checked) ? 1 : 0,
+			hide_sp_nav: (hideSpNavEl && hideSpNavEl.checked) ? 1 : 0,
+			theme: themeEl ? themeEl.value : ''
 		});
 		var xhr = new XMLHttpRequest();
 		xhr.open('POST', 'load.php?id=Dashboard&dashboard-settings');
@@ -785,7 +946,7 @@ function dash_settings() {
 				setTimeout(function(){ status.textContent = ''; }, 3000);
 			}
 		};
-		xhr.send('dash_save_layout=1&layout=' + encodeURIComponent(payload));
+		xhr.send('dash_save_layout=1&nonce=' + encodeURIComponent(dashNonce) + '&layout=' + encodeURIComponent(payload));
 	});
 
 	// Tab switching with lazy-load for Module Store
@@ -863,7 +1024,7 @@ function dash_settings() {
 		xhr.onerror = function() {
 			container.innerHTML = '<p style="color:#e74c3c;"><?php echo i18n_r("Dashboard/lang_Network_error");?>.</p>';
 		};
-		xhr.send('dash_load_mstore=1');
+		xhr.send('dash_load_mstore=1&nonce=' + encodeURIComponent(dashNonce));
 	}
 
 	// Auto-open correct tab on load
@@ -875,7 +1036,6 @@ function dash_settings() {
 			btn.setAttribute('data-bound', '1');
 			btn.addEventListener('click', function() {
 				var id	   = this.dataset.id;
-				var url	  = this.dataset.url;
 				var msg	  = document.getElementById('mstore-msg-' + id);
 				var self	 = this;
 				var isUpdate = self.classList.contains('mstore-btn-update');
@@ -924,7 +1084,7 @@ function dash_settings() {
 					self.textContent = isUpdate ? '↑ <?php echo i18n_r("Dashboard/lang_Update");?>' : '<?php echo i18n_r("Dashboard/lang_Install");?>';
 					if (msg) { msg.className = 'mstore-msg error'; msg.textContent = '<?php echo i18n_r("Dashboard/lang_Network_error");?>.'; }
 				};
-				xhr.send('dash_install_module=1&id=' + encodeURIComponent(id) + '&url=' + encodeURIComponent(url));
+				xhr.send('dash_install_module=1&nonce=' + encodeURIComponent(dashNonce) + '&id=' + encodeURIComponent(id));
 			});
 		});
 	}
@@ -946,4 +1106,3 @@ function dash_settings() {
 	</script>
 	<?php
 }
-?>

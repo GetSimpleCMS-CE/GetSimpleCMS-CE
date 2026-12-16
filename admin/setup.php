@@ -214,6 +214,13 @@ if(isset($_POST['submitted'])) {
 	}
 }
 
+if ($success && $kill == '' && !getDef('GSDEBUGINSTALL', true)) {
+	register_shutdown_function(function () {
+		@unlink(GSADMINPATH . 'setup.php');
+		@unlink(GSADMINPATH . 'install.php');
+	});
+}
+
 get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 
 ?>

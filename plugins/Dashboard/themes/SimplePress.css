@@ -1,0 +1,210 @@
+/* =========================================================
+   SimplePress Theme - Dashboard Modules
+   Matches SimplePress Admin UI (#3858e9 / #1d2327 / #f0f0f1)
+   ========================================================= */
+:root {
+	/* Edit / Primary Action Buttons (SP Admin Charcoal & Slate) */
+	--dash-btn-edit-bg: #3858e9;
+	--dash-btn-edit-border: #3858e9;
+	--dash-btn-edit-color: #fff;
+	--dash-btn-edit-fill: #fff;
+	--dash-btn-edit-hover-shadow: 0 2px 8px rgba(29, 35, 39, 0.16);
+
+	/* New / Create Buttons (SP Signature Blue #3858e9) */
+	--dash-btn-new-bg: #3858e9;
+	--dash-btn-new-border: #3858e9;
+	--dash-btn-new-color: #fff;
+	--dash-btn-new-fill: #fff;
+
+	/* View / Link Buttons (SP Cobalt Blue) */
+	--dash-btn-view-bg: #f0f4ff;
+	--dash-btn-view-border: #2145e6;
+	--dash-btn-view-color: #2145e6;
+	--dash-btn-view-fill: #2145e6;
+
+	/* Site Overview Cards */
+	--dash-sov-card-bg: #ffffff;
+	--dash-sov-card-border: #dcdcde;
+	--dash-sov-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	--dash-sov-label: #50575e;
+
+	/* Card 1: Pages (SP Primary Blue #3858e9) */
+	--dash-sov-1-bg: #f4f6fe;
+	--dash-sov-1-border: rgba(56, 88, 233, 0.35);
+	--dash-sov-1-color: #3858e9;
+	--dash-sov-1-icon-bg: rgba(56, 88, 233, 0.12);
+
+	/* Card 2: Uploads (SP Charcoal Slate #2c3338) */
+	--dash-sov-2-bg: #f6f7f7;
+	--dash-sov-2-border: rgba(44, 51, 56, 0.25);
+	--dash-sov-2-color: #2c3338;
+	--dash-sov-2-icon-bg: rgba(44, 51, 56, 0.10);
+
+	/* Card 3: Users (SP Success Green #00a32a) */
+	--dash-sov-3-bg: #f2fbf4;
+	--dash-sov-3-border: rgba(0, 163, 42, 0.30);
+	--dash-sov-3-color: #008a20;
+	--dash-sov-3-icon-bg: rgba(0, 163, 42, 0.12);
+}
+
+/* ── Widget Card Surface & Header Alignment (SP Admin Style) ─ */
+.main-dash .grid-stack-item-content,
+#sp-dash-grid .grid-stack-item-content {
+	background: #ffffff !important;
+	border: 1px solid #c3c4c7 !important;
+	border-radius: 2px !important;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04) !important;
+	color: #1d2327 !important;
+}
+.main-dash .grid-stack-item-content h3,
+.main-dash .grid-stack-item-content h4,
+#sp-dash-grid .grid-stack-item-content h3,
+#sp-dash-grid .grid-stack-item-content h4 {
+	color: #1d2327 !important;
+}
+
+/* ── Site Overview Cards ───────────────────────────────── */
+[id^="sov_"] .sov-card {
+	background: var(--dash-sov-card-bg) !important;
+	border: 1px solid var(--dash-sov-card-border) !important;
+	border-radius: 2px !important;
+	box-shadow: var(--dash-sov-card-shadow) !important;
+}
+[id^="sov_"] .sov-card::before {
+	display: none !important;
+}
+[id^="sov_"] .sov-label {
+	color: var(--dash-sov-label) !important;
+	opacity: 1 !important;
+	font-weight: 600 !important;
+}
+
+[id^="sov_"] .sov-card:nth-child(1) {
+	background: var(--dash-sov-1-bg) !important;
+	border: 1px solid var(--dash-sov-1-border) !important;
+	color: var(--dash-sov-1-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(1) .sov-icon {
+	background: var(--dash-sov-1-icon-bg) !important;
+	color: var(--dash-sov-1-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(1) .sov-icon svg {
+	fill: var(--dash-sov-1-color) !important;
+}
+
+[id^="sov_"] .sov-card:nth-child(2) {
+	background: var(--dash-sov-2-bg) !important;
+	border: 1px solid var(--dash-sov-2-border) !important;
+	color: var(--dash-sov-2-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(2) .sov-icon {
+	background: var(--dash-sov-2-icon-bg) !important;
+	color: var(--dash-sov-2-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(2) .sov-icon svg {
+	fill: none !important;
+	color: var(--dash-sov-2-color) !important;
+}
+
+[id^="sov_"] .sov-card:nth-child(3) {
+	background: var(--dash-sov-3-bg) !important;
+	border: 1px solid var(--dash-sov-3-border) !important;
+	color: var(--dash-sov-3-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(3) .sov-icon {
+	background: var(--dash-sov-3-icon-bg) !important;
+	color: var(--dash-sov-3-color) !important;
+}
+[id^="sov_"] .sov-card:nth-child(3) .sov-icon svg {
+	fill: var(--dash-sov-3-color) !important;
+}
+
+/* ── Edit / Action Buttons ─────────────────────────────── */
+[id^="ccat_"] .ccat-btn,
+[id^="dond_"] .dond-btn,
+[id^="itg_"] .itg-btn-edit,
+[id^="gal_"] .gal-btn,
+[id^="nc_"] .nc-mod-btn,
+[id^="nm_"] .nm-btn,
+[id^="rp_"] .dash-rp-btn-edit,
+[id^="sbp_"] .sb-btn,
+[id^="vcp_"] .vcp-btn {
+	background: var(--dash-btn-edit-bg) !important;
+	border: 1px solid var(--dash-btn-edit-border) !important;
+	color: var(--dash-btn-edit-color) !important;
+}
+
+[id^="ccat_"] .ccat-btn:hover,
+[id^="dond_"] .dond-btn:hover,
+[id^="itg_"] .itg-btn-edit:hover,
+[id^="gal_"] .gal-btn:hover,
+[id^="nc_"] .nc-mod-btn:hover,
+[id^="nm_"] .nm-btn:hover,
+[id^="rp_"] .dash-rp-btn-edit:hover,
+[id^="sbp_"] .sb-btn:hover,
+[id^="vcp_"] .vcp-btn:hover {
+	background: #e2e4e7 !important;
+	border-color: #1d2327 !important;
+	box-shadow: var(--dash-btn-edit-hover-shadow) !important;
+}
+
+[id^="ccat_"] .ccat-btn svg path,
+[id^="dond_"] .dond-btn svg path,
+[id^="itg_"] .itg-btn-edit svg path,
+[id^="gal_"] .gal-btn svg path,
+[id^="nc_"] .nc-mod-btn svg path,
+[id^="nm_"] .nm-btn svg path,
+[id^="rp_"] .dash-rp-btn-edit svg path,
+[id^="sbp_"] .sb-btn svg path,
+[id^="vcp_"] .vcp-btn svg path {
+	fill: var(--dash-btn-edit-fill) !important;
+}
+
+/* ── New / Create Buttons (Solid SP Blue on Hover) ─────── */
+[id^="ccat_"] a.ccat-btn-new,
+[id^="dond_"] a.dond-btn-new,
+[id^="itg_"] a.itg-btn-new,
+[id^="nc_"] a.nc-mod-btn.nc-mod-btn-new,
+[id^="nm_"] a.nm-btn-new,
+[id^="sbp_"] a.sb-btn.sb-btn-new,
+[id^="vcp_"] .vcp-btn-new,
+[id^="gscc_"] a.gscc-dash-btn-view,
+[id^="tld_"] a.tld-link {
+	background: var(--dash-btn-new-bg) !important;
+	border: 1px solid var(--dash-btn-new-border) !important;
+	color: var(--dash-btn-new-color) !important;
+	transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+[id^="ccat_"] a.ccat-btn-new:hover,
+[id^="dond_"] a.dond-btn-new:hover,
+[id^="itg_"] a.itg-btn-new:hover,
+[id^="nc_"] a.nc-mod-btn.nc-mod-btn-new:hover,
+[id^="nm_"] a.nm-btn-new:hover,
+[id^="sbp_"] a.sb-btn.sb-btn-new:hover,
+[id^="vcp_"] .vcp-btn-new:hover,
+[id^="gscc_"] a.gscc-dash-btn-view:hover,
+[id^="tld_"] a.tld-link:hover {
+	background: #3858e9 !important;
+	border-color: #3858e9 !important;
+	color: #ffffff !important;
+}
+
+/* ── View Buttons ──────────────────────────────────────── */
+[id^="rp_"] .dash-rp-btn-view {
+	background: var(--dash-btn-view-bg) !important;
+	border: 1px solid var(--dash-btn-view-border) !important;
+	color: var(--dash-btn-view-color) !important;
+}
+[id^="rp_"] .dash-rp-btn-view:hover {
+	background: #3858e9 !important;
+	border-color: #3858e9 !important;
+	color: #ffffff !important;
+	box-shadow: var(--dash-btn-edit-hover-shadow) !important;
+}
+[id^="rp_"] .dash-rp-btn-view svg path {
+	fill: var(--dash-btn-view-fill) !important;
+}
+[id^="rp_"] .dash-rp-btn-view:hover svg path {
+	fill: #ffffff !important;
+}
