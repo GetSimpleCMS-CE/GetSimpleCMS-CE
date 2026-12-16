@@ -3,8 +3,40 @@ if (!defined('IN_GS')) { die('You cannot load this page directly.'); }
 
 $Dashboard = basename(__FILE__, ".php");
 
+// -------------------------------------------------------
+// Language loader (handles mid-request $LANG switches)
+// -------------------------------------------------------
+function dash_load_i18n() {
+	global $LANG, $i18n;
+	static $loaded_lang = null;
+
+	$plugin = basename(__FILE__, '.php');
+	$current_lang = isset($LANG) ? (string)$LANG : 'en_US';
+
+	if ($loaded_lang === $current_lang && isset($i18n[$plugin . '/lang_Title'])) {
+		return;
+	}
+
+	// Remove previously merged keys for this plugin so i18n_merge can overwrite them
+	if (is_array($i18n)) {
+		$prefix = $plugin . '/';
+		$len = strlen($prefix);
+		foreach (array_keys($i18n) as $k) {
+			if (strncmp($k, $prefix, $len) === 0) {
+				unset($i18n[$k]);
+			}
+		}
+	}
+
+	i18n_merge($plugin) || i18n_merge($plugin, 'en_US');
+	// Ensure any keys missing in a partial translation still fall back to en_US
+	i18n_merge($plugin, 'en_US');
+
+	$loaded_lang = $current_lang;
+}
+
 # add in this plugin's language file
-i18n_merge($Dashboard) || i18n_merge($Dashboard, 'en_US');
+dash_load_i18n();
 
 register_plugin(
 	$Dashboard,
@@ -33,8 +65,7 @@ function dash_get_modules() {
 			'Default W'   => '4',
 			'Default H'   => '2',
 		);
-		// Module headers sit at the top of the file, so read only the first 4 KB
-		// instead of the whole file (tinyweather.php alone is ~90 KB).
+		// Read only the first 4 KB instead of the whole file.
 		$contents = '';
 		$fh = @fopen($file, 'rb');
 		if ($fh) {
@@ -163,10 +194,11 @@ function dash_deny_manage() {
 // Include i18n for Modules
 // -------------------------------------------------------
 function dash_module_i18n($module_id) {
-    i18n_merge('Dashboard/modules/' . $module_id)
-        || i18n_merge('Dashboard/modules/' . $module_id, 'en_US');
-    $prefix = 'Dashboard/modules/' . $module_id . '/';
-    return function($key) use ($prefix) { return i18n_r($prefix . $key); };
+	i18n_merge('Dashboard/modules/' . $module_id)
+		|| i18n_merge('Dashboard/modules/' . $module_id, 'en_US');
+	i18n_merge('Dashboard/modules/' . $module_id, 'en_US');
+	$prefix = 'Dashboard/modules/' . $module_id . '/';
+	return function($key) use ($prefix) { return i18n_r($prefix . $key); };
 }
 
 // -------------------------------------------------------
@@ -180,6 +212,7 @@ function dash_page_type() {
 add_action('nav-tab', 'dash_nav_tab');
 if (!function_exists('dash_nav_tab')) {
 	function dash_nav_tab() {
+		dash_load_i18n();
 		if (function_exists('sp_dashboard_can_access') && !sp_dashboard_can_access()) {
 			return;
 		}
@@ -200,6 +233,7 @@ if (!function_exists('dash_nav_tab')) {
 add_action('settings-sidebar', 'dash_settings_menu');
 if (!function_exists('dash_settings_menu')) {
 	function dash_settings_menu() {
+		dash_load_i18n();
 		if (function_exists('sp_is_administrator') && !sp_is_administrator()) {
 			return;
 		}
@@ -248,6 +282,7 @@ if (isset($_POST['dash_save_layout']) && isset($_POST['layout'])) {
 if (isset($_POST['dash_load_mstore'])) {
 	if (!dash_can_manage()) dash_deny_manage();
 	dash_verify_nonce();
+	dash_load_i18n();
 	require_once(GSPLUGINPATH . 'Dashboard/classes/ModuleInstaller.php');
 	header('Content-Type: application/json');
 	ob_start();
@@ -267,6 +302,7 @@ if (isset($_POST['dash_load_modules'])) {
 if (isset($_POST['dash_install_module'])) {
 	if (!dash_can_manage()) dash_deny_manage();
 	dash_verify_nonce();
+	dash_load_i18n();
 	require_once(GSPLUGINPATH . 'Dashboard/classes/ModuleInstaller.php');
 	ModuleInstaller::install();
 	exit();
@@ -347,6 +383,7 @@ function dash_handle_save() {
 // -------------------------------------------------------
 function dash_main() {
 	global $SITEURL, $USR;
+	dash_load_i18n();
 
 	if (function_exists('sp_dashboard_can_access') && !sp_dashboard_can_access()) {
 		if (function_exists('sp_redirect') && function_exists('sp_admin_url')) {
@@ -475,7 +512,7 @@ function dash_main() {
 			</header>
 
 			<?php if (empty($enabled)): ?>
-				<p style="color:#888;">No modules are enabled. Visit <a href="load.php?id=Dashboard&dashboard-settings">Dashboard Settings</a> to add some.</p>
+				<p style="color:#888;"><?php echo i18n_r('Dashboard/lang_No_modules_enabled'); ?></p>
 			<?php else: ?>
 				<div class="grid-stack">
 				<?php foreach ($enabled as $id):
@@ -558,7 +595,7 @@ function dash_main() {
 		return `<svg data-src="<?php echo $SITEURL ?>plugins/Dashboard/assets/img/lateIcon.svg" style="vertical-align:middle; width:36px; height:36px;"></svg>`;
 	}
 
-	function toolateIcon() {
+	function tooearlyIcon() {
 		return `<svg data-src="<?php echo $SITEURL ?>plugins/Dashboard/assets/img/tooearlyIcon.svg" style="vertical-align:middle; width:36px; height:36px;"></svg>`;
 	}
 
@@ -589,6 +626,7 @@ function dash_main() {
 // -------------------------------------------------------
 function dash_settings() {
 	global $SITEURL;
+	dash_load_i18n();
 
 	if (function_exists('sp_require_admin')) {
 		sp_require_admin();
@@ -1040,4 +1078,3 @@ function dash_settings() {
 	</script>
 	<?php
 }
-?>
