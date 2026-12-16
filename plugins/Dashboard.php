@@ -133,9 +133,24 @@ function dash_hide_nav_with_simplepress() {
 	return !empty($layout['hide_nav_simplepress']);
 }
 
-// Only administrators may change the global layout or install modules.
+// Only authenticated administrators may change the global layout or install modules.
 function dash_can_manage() {
-	return !function_exists('sp_is_administrator') || sp_is_administrator();
+	if (!function_exists('cookie_check') || !cookie_check()) {
+		return false;
+	}
+	if (function_exists('sp_is_administrator') && !sp_is_administrator()) {
+		return false;
+	}
+	return true;
+}
+
+function dash_verify_nonce() {
+	$nonce = isset($_POST['nonce']) ? (string)$_POST['nonce'] : '';
+	if ($nonce === '' || !function_exists('check_nonce') || !check_nonce($nonce, 'dash_admin', 'Dashboard.php')) {
+		header('Content-Type: application/json');
+		echo json_encode(array('status' => 'error', 'message' => 'Invalid or missing security token.'));
+		exit();
+	}
 }
 
 function dash_deny_manage() {
@@ -216,6 +231,7 @@ add_action('successful-login-end', 'dash_login_redirect');
 
 if (isset($_POST['dash_save_layout']) && isset($_POST['layout'])) {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
 	$raw  = stripslashes($_POST['layout']);
 	$data = json_decode($raw, true);
 	if (is_array($data)) {
@@ -231,6 +247,7 @@ if (isset($_POST['dash_save_layout']) && isset($_POST['layout'])) {
 
 if (isset($_POST['dash_load_mstore'])) {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
 	require_once(GSPLUGINPATH . 'Dashboard/classes/ModuleInstaller.php');
 	header('Content-Type: application/json');
 	ob_start();
@@ -241,6 +258,7 @@ if (isset($_POST['dash_load_mstore'])) {
 }
 
 if (isset($_POST['dash_load_modules'])) {
+	if (!dash_can_manage()) dash_deny_manage();
 	header('Content-Type: application/json');
 	echo json_encode(array('status' => 'ok', 'modules' => dash_get_modules()));
 	exit();
@@ -248,6 +266,7 @@ if (isset($_POST['dash_load_modules'])) {
 
 if (isset($_POST['dash_install_module'])) {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
 	require_once(GSPLUGINPATH . 'Dashboard/classes/ModuleInstaller.php');
 	ModuleInstaller::install();
 	exit();
@@ -311,6 +330,7 @@ function dash_router() {
 
 function dash_handle_save() {
 	if (!dash_can_manage()) dash_deny_manage();
+	dash_verify_nonce();
 	$raw = isset($_POST['layout']) ? $_POST['layout'] : '{}';
 	$data = json_decode(stripslashes($raw), true);
 	if (is_array($data)) {
@@ -580,6 +600,7 @@ function dash_settings() {
 	$enabled = isset($layout['enabled']) ? $layout['enabled'] : array();
 	$grid	= isset($layout['grid'])	? $layout['grid']	: array();
 	$theme   = isset($layout['theme'])   ? (string)$layout['theme'] : '';
+	$dashNonce = function_exists('get_nonce') ? get_nonce('dash_admin', 'Dashboard.php') : '';
 
 	$positions = array();
 	foreach ($grid as $item) {
@@ -785,6 +806,7 @@ function dash_settings() {
 	<script src="<?php echo $SITEURL ?>plugins/Dashboard/assets/js/gridstack-all.js"></script>
 	<script>
 	var grid = GridStack.init({ cellHeight: 80, margin: 6 }, '#dash-settings-grid');
+	var dashNonce = <?php echo json_encode($dashNonce); ?>;
 
 	// All module metadata
 	var allModules = <?php echo json_encode($modules); ?>;
@@ -858,7 +880,7 @@ function dash_settings() {
 				setTimeout(function(){ status.textContent = ''; }, 3000);
 			}
 		};
-		xhr.send('dash_save_layout=1&layout=' + encodeURIComponent(payload));
+		xhr.send('dash_save_layout=1&nonce=' + encodeURIComponent(dashNonce) + '&layout=' + encodeURIComponent(payload));
 	});
 
 	// Tab switching with lazy-load for Module Store
@@ -936,7 +958,7 @@ function dash_settings() {
 		xhr.onerror = function() {
 			container.innerHTML = '<p style="color:#e74c3c;"><?php echo i18n_r("Dashboard/lang_Network_error");?>.</p>';
 		};
-		xhr.send('dash_load_mstore=1');
+		xhr.send('dash_load_mstore=1&nonce=' + encodeURIComponent(dashNonce));
 	}
 
 	// Auto-open correct tab on load
@@ -948,7 +970,6 @@ function dash_settings() {
 			btn.setAttribute('data-bound', '1');
 			btn.addEventListener('click', function() {
 				var id	   = this.dataset.id;
-				var url	  = this.dataset.url;
 				var msg	  = document.getElementById('mstore-msg-' + id);
 				var self	 = this;
 				var isUpdate = self.classList.contains('mstore-btn-update');
@@ -997,7 +1018,7 @@ function dash_settings() {
 					self.textContent = isUpdate ? '↑ <?php echo i18n_r("Dashboard/lang_Update");?>' : '<?php echo i18n_r("Dashboard/lang_Install");?>';
 					if (msg) { msg.className = 'mstore-msg error'; msg.textContent = '<?php echo i18n_r("Dashboard/lang_Network_error");?>.'; }
 				};
-				xhr.send('dash_install_module=1&id=' + encodeURIComponent(id) + '&url=' + encodeURIComponent(url));
+				xhr.send('dash_install_module=1&nonce=' + encodeURIComponent(dashNonce) + '&id=' + encodeURIComponent(id));
 			});
 		});
 	}

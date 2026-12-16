@@ -17,6 +17,29 @@ class ModuleInstaller {
 	}
 
 	// -------------------------------------------------------
+	// Validate relative ZIP entry path against traversal & dotfiles
+	// -------------------------------------------------------
+	private static function isSafeRelativePath($relative) {
+		if ($relative === '' || strpos($relative, "\0") !== false) {
+			return false;
+		}
+		if (strpos($relative, '\\') !== false || $relative[0] === '/' || preg_match('/^[a-zA-Z]:/', $relative)) {
+			return false;
+		}
+		$parts = explode('/', $relative);
+		foreach ($parts as $part) {
+			if ($part === '' || $part === '.' || $part === '..') {
+				return false;
+			}
+			// Reject all dotfiles, including .htaccess
+			if ($part[0] === '.') {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	// -------------------------------------------------------
 	// Get installed modules as id => version map
 	// -------------------------------------------------------
 	private static function getInstalled() {
@@ -40,16 +63,24 @@ class ModuleInstaller {
 	public static function install() {
 		header('Content-Type: application/json');
 
-		$url = isset($_POST['url']) ? trim($_POST['url']) : '';
-		$id  = isset($_POST['id'])  ? trim($_POST['id'])  : '';
+		$id = isset($_POST['id']) ? trim((string)$_POST['id']) : '';
 
-		if (!$url || !$id) {
+		if (!$id || !preg_match('/^[a-zA-Z0-9_-]+$/', $id)) {
 			echo json_encode(array('status' => 'error', 'message' => i18n_r('Dashboard/lang_Missing_parameters') . '.'));
 			return;
 		}
 
-		// Only allow zip downloads from github.com
-		if (!preg_match('#^https://github\.com/#', $url)) {
+		// Look up canonical URL from the trusted module database instead of trusting $_POST['url']
+		$db = self::fetchDB();
+		$url = '';
+		foreach ($db as $mod) {
+			if (isset($mod['id']) && (string)$mod['id'] === $id && !empty($mod['url'])) {
+				$url = trim((string)$mod['url']);
+				break;
+			}
+		}
+
+		if ($url === '' || !preg_match('#^https://github\.com/#', $url)) {
 			echo json_encode(array('status' => 'error', 'message' => i18n_r('Dashboard/lang_Invalid_URL') . '.'));
 			return;
 		}
@@ -73,6 +104,14 @@ class ModuleInstaller {
 
 		$modulesDir = GSPLUGINPATH . self::MODULES_DIR;
 		if (!is_dir($modulesDir)) mkdir($modulesDir, 0755, true);
+		$realModulesDir = realpath($modulesDir);
+		if ($realModulesDir === false) {
+			$zip->close();
+			@unlink($tmpZip);
+			echo json_encode(array('status' => 'error', 'message' => i18n_r('Dashboard/lang_Failed_to_open') . '.'));
+			return;
+		}
+		$realModulesDir = rtrim($realModulesDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
 
 		// GitHub zips extract to a folder like "repo-name-main/"
 		// Find the root prefix (e.g. "siteoverview-main/") to strip it
@@ -93,13 +132,16 @@ class ModuleInstaller {
 			$name = $zip->getNameIndex($i);
 			if (substr($name, -1) === '/') continue; // skip directories
 			$relative = $prefix ? substr($name, strlen($prefix)) : $name;
-			if (empty($relative)) continue;
-			$depth = substr_count(trim($relative, '/'), '/');
+			if (!self::isSafeRelativePath($relative)) continue;
+			$depth = substr_count($relative, '/');
 			// Top-level .php files are the module entry points
-			if ($depth === 0 && substr($relative, -4) === '.php' && substr($relative, 0, 1) !== '.') {
+			if ($depth === 0 && substr($relative, -4) === '.php') {
 				$contents = $zip->getFromIndex($i);
 				if (preg_match('/Module ID:\s*(.+)/i', $contents, $match)) {
-					$validModules[] = pathinfo($relative, PATHINFO_FILENAME); // e.g. "siteoverview"
+					$modId = pathinfo($relative, PATHINFO_FILENAME); // e.g. "siteoverview"
+					if (preg_match('/^[a-zA-Z0-9_-]+$/', $modId)) {
+						$validModules[] = $modId;
+					}
 				}
 			}
 		}
@@ -116,7 +158,7 @@ class ModuleInstaller {
 			$name = $zip->getNameIndex($i);
 			if (substr($name, -1) === '/') continue; // skip directories
 			$relative = $prefix ? substr($name, strlen($prefix)) : $name;
-			if (empty($relative) || (substr(basename($relative), 0, 1) === '.' && basename($relative) !== '.htaccess')) continue;
+			if (!self::isSafeRelativePath($relative)) continue;
 
 			// Check this file belongs to one of the valid modules:
 			// either it IS the module php (siteoverview.php)
@@ -131,10 +173,18 @@ class ModuleInstaller {
 			}
 			if (!$belongs) continue;
 
-			$destPath = $modulesDir . $relative;
+			$destPath = $realModulesDir . str_replace('/', DIRECTORY_SEPARATOR, $relative);
 			$destDir  = dirname($destPath);
 			if (!is_dir($destDir)) mkdir($destDir, 0755, true);
-			file_put_contents($destPath, $zip->getFromIndex($i));
+
+			$realDestDir = realpath($destDir);
+			if ($realDestDir === false ||
+				($realDestDir . DIRECTORY_SEPARATOR !== $realModulesDir &&
+				 strpos($realDestDir . DIRECTORY_SEPARATOR, $realModulesDir) !== 0)) {
+				continue;
+			}
+
+			file_put_contents($realDestDir . DIRECTORY_SEPARATOR . basename($destPath), $zip->getFromIndex($i));
 			$installed[] = $relative;
 		}
 
@@ -151,6 +201,7 @@ class ModuleInstaller {
 		global $SITEURL;
 		$db		= self::fetchDB();
 		$installed = self::getInstalled();
+		$dashNonce = function_exists('get_nonce') ? get_nonce('dash_admin', 'Dashboard.php') : '';
 		?>
 		<style>
 			.mstore-grid {
@@ -261,7 +312,6 @@ class ModuleInstaller {
 						$author	= htmlspecialchars($mod['author']);
 						$repo	  = htmlspecialchars($mod['repo']);
 						$wiki	  = isset($mod['wiki']) ? htmlspecialchars($mod['wiki']) : '';
-						$url	   = htmlspecialchars($mod['url']);
 						$localVer  = isset($installed[$mod['id']]) ? $installed[$mod['id']] : null;
 						$hasUpdate = $localVer !== null && version_compare($mod['version'], $localVer, '>');
 						$isInstalled = $localVer !== null && !$hasUpdate;
@@ -287,12 +337,10 @@ class ModuleInstaller {
 									<button class="mstore-btn mstore-btn-installed" disabled>✓ <?php echo i18n_r('Dashboard/lang_Installed'); ?></button>
 								<?php elseif ($hasUpdate): ?>
 									<button class="mstore-btn mstore-btn-update mstore-btn-install"
-											data-id="<?php echo $id; ?>"
-											data-url="<?php echo $url; ?>">↑ <?php echo i18n_r('Dashboard/lang_Update'); ?></button>
+											data-id="<?php echo $id; ?>">↑ <?php echo i18n_r('Dashboard/lang_Update'); ?></button>
 								<?php else: ?>
 									<button class="mstore-btn mstore-btn-install"
-											data-id="<?php echo $id; ?>"
-											data-url="<?php echo $url; ?>"><?php echo i18n_r('Dashboard/lang_Install'); ?></button>
+											data-id="<?php echo $id; ?>"><?php echo i18n_r('Dashboard/lang_Install'); ?></button>
 								<?php endif; ?>
 								<span class="mstore-msg" id="mstore-msg-<?php echo $id; ?>"></span>
 							</div>
@@ -303,10 +351,10 @@ class ModuleInstaller {
 
 		<script>
 		// Install / Update
+		var dashMstoreNonce = <?php echo json_encode($dashNonce); ?>;
 		document.querySelectorAll('.mstore-btn-install').forEach(function(btn) {
 			btn.addEventListener('click', function() {
 				var id	  = this.dataset.id;
-				var url	 = this.dataset.url;
 				var msg	 = document.getElementById('mstore-msg-' + id);
 				var self	= this;
 				var isUpdate = self.classList.contains('mstore-btn-update');
@@ -356,7 +404,7 @@ class ModuleInstaller {
 					self.textContent = isUpdate ? '↑ <?php echo i18n_r('Dashboard/lang_Update'); ?>' : '<?php echo i18n_r('Dashboard/lang_Install'); ?>';
 					if (msg) { msg.className = 'mstore-msg error'; msg.textContent = '<?php echo i18n_r('Dashboard/lang_Network_error'); ?>.'; }
 				};
-				xhr.send('dash_install_module=1&id=' + encodeURIComponent(id) + '&url=' + encodeURIComponent(url));
+				xhr.send('dash_install_module=1&nonce=' + encodeURIComponent(dashMstoreNonce) + '&id=' + encodeURIComponent(id));
 			});
 		});
 		</script>
