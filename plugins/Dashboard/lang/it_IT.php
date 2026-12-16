@@ -53,6 +53,7 @@ $i18n	= [
 	'lang_Could_not_load_db'	=> 'Impossibile caricare il database dei moduli. Verifica che il server possa connettersi a Internet.',
 	
 	'lang_Hide_nav_simplepress' => 'Nascondi la scheda Dashboard nella barra di navigazione dell’amministrazione',
+	'lang_Hide_sp_nav' 			=> 'Nascondi la scheda SimplePress nella barra di navigazione dell’amministrazione',
 	'lang_Simplepress_grid_hint' => 'SimplePress è attivo e la sua dashboard utilizza questa griglia. Gestisci le griglie con nome, i widget nascosti e le larghezze personalizzate da SimplePress',
 	'lang_Simplepress_grid_link' => 'Griglie della dashboard →',
 	

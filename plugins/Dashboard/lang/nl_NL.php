@@ -53,6 +53,7 @@ $i18n	= [
 	'lang_Could_not_load_db'	=> 'Kan moduledatabase niet laden. Controleer of uw server verbinding kan maken met internet.',
 	
 	'lang_Hide_nav_simplepress' => 'Het tabblad Dashboard verbergen in de navigatiebalk van het beheerpaneel',
+	'lang_Hide_sp_nav' 			=> 'Het SimplePress-tabblad in de navigatiebalk van het beheerpaneel verbergen',
 	'lang_Simplepress_grid_hint' => 'SimplePress is actief en het dashboard gebruikt dit raster. Beheer benoemde rasters, verborgen widgets en aangepaste breedtes in SimplePress',
 	'lang_Simplepress_grid_link' => 'Dashboardrasters →',
 	
