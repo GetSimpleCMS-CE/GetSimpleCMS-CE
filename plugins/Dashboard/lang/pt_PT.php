@@ -53,6 +53,7 @@ $i18n	= [
 	'lang_Could_not_load_db'	=> 'Não foi possível carregar a base de dados de módulos. Verifique se o servidor consegue ligar-se à internet.',
 	
 	'lang_Hide_nav_simplepress' => 'Ocultar o separador Painel na barra de navegação da administração',
+	'lang_Hide_sp_nav' 			=> 'Ocultar o separador SimplePress na barra de navegação da administração',
 	'lang_Simplepress_grid_hint' => 'O SimplePress está ativo e o respetivo painel utiliza esta grelha. Gira grelhas com nome, widgets ocultos e larguras personalizadas no SimplePress',
 	'lang_Simplepress_grid_link' => 'Grelhas do painel →',
 	

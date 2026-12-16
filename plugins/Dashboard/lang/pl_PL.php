@@ -53,6 +53,7 @@ $i18n = [
 	'lang_Could_not_load_db'	=>	'Nie można wczytać bazy danych modułów. Sprawdź, czy serwer ma dostęp do Internetu',
 	
 	'lang_Hide_nav_simplepress' => 'Ukryj kartę Kokpit na pasku nawigacyjnym panelu administracyjnego',
+	'lang_Hide_sp_nav' 			=> 'Ukryj kartę SimplePress na pasku nawigacyjnym panelu administracyjnego',
 	'lang_Simplepress_grid_hint' => 'SimplePress jest aktywny, a jego kokpit korzysta z tej siatki. Zarządzaj nazwanymi siatkami, ukrytymi widżetami i niestandardowymi szerokościami w SimplePress',
 	'lang_Simplepress_grid_link' => 'Siatki kokpitu →',
 	

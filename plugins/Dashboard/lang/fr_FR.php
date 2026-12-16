@@ -53,6 +53,7 @@ $i18n	= [
 	'lang_Could_not_load_db'	=> 'Impossible de charger la base de données des modules. Vérifiez que votre serveur peut se connecter à Internet.',
 	
 	'lang_Hide_nav_simplepress' => 'Masquer l’onglet Tableau de bord dans la barre de navigation de l’administration',
+	'lang_Hide_sp_nav' 			=> 'Masquer l’onglet SimplePress dans la barre de navigation de l’administration',
 	'lang_Simplepress_grid_hint' => 'SimplePress est actif et son tableau de bord utilise cette grille. Gérez les grilles nommées, les widgets masqués et les largeurs personnalisées dans SimplePress',
 	'lang_Simplepress_grid_link' => 'Grilles du tableau de bord →',
 	

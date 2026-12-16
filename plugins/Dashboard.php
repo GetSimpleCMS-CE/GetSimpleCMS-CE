@@ -140,9 +140,16 @@ function dash_save_layout($data) {
 	$dir = GSDATAOTHERPATH . 'dashboard/';
 	if (!is_dir($dir)) mkdir($dir, 0755, true);
 	$current = dash_get_layout();
-	// Keep the navbar preference when a caller only sends enabled/grid.
+	// Keep the navbar preferences when a caller only sends enabled/grid.
 	if (!isset($data['hide_nav_simplepress'])) {
 		$data['hide_nav_simplepress'] = !empty($current['hide_nav_simplepress']) ? 1 : 0;
+	} else {
+		$data['hide_nav_simplepress'] = !empty($data['hide_nav_simplepress']) ? 1 : 0;
+	}
+	if (!isset($data['hide_sp_nav'])) {
+		$data['hide_sp_nav'] = !empty($current['hide_sp_nav']) ? 1 : 0;
+	} else {
+		$data['hide_sp_nav'] = !empty($data['hide_sp_nav']) ? 1 : 0;
 	}
 	// Keep or sanitize the selected color theme.
 	if (!isset($data['theme'])) {
@@ -162,6 +169,11 @@ function dash_simplepress_active() {
 function dash_hide_nav_with_simplepress() {
 	$layout = dash_get_layout();
 	return !empty($layout['hide_nav_simplepress']);
+}
+
+function dash_hide_simplepress_nav() {
+	$layout = dash_get_layout();
+	return !empty($layout['hide_sp_nav']);
 }
 
 // Only authenticated administrators may change the global layout or install modules.
@@ -243,6 +255,16 @@ if (!function_exists('dash_settings_menu')) {
 
 add_action('header', 'dash_reorder_tab');
 
+add_action('header', 'dash_hide_simplepress_nav_css');
+if (!function_exists('dash_hide_simplepress_nav_css')) {
+	function dash_hide_simplepress_nav_css() {
+		if (!dash_simplepress_active() || !dash_hide_simplepress_nav()) {
+			return;
+		}
+		echo '<style type="text/css">.wrapper .nav li.wp-menu-simplepress { display: none !important; }</style>' . "\n";
+	}
+}
+
 add_action('footer', 'dash_inject_simplepress_theme');
 if (!function_exists('dash_inject_simplepress_theme')) {
 	function dash_inject_simplepress_theme() {
@@ -321,8 +343,8 @@ function dash_login_redirect() {
 			echo '<script type="text/javascript">window.location.href="' . $SITEURL . 'admin/pages.php";</script>';
 			exit();
 		}
-		if (function_exists('sp_admin_url')) {
-			// The merged cockpit lives in SimplePress.
+		if (function_exists('sp_admin_url') && !dash_hide_simplepress_nav()) {
+			// Use the SimplePress cockpit unless its navbar tab is hidden.
 			echo '<script type="text/javascript">window.location.href="' . $SITEURL . 'admin/' . sp_admin_url('dashboard') . '";</script>';
 			exit();
 		}
@@ -766,9 +788,13 @@ function dash_settings() {
 				
 				<?php if (dash_simplepress_active()): ?>
 				<div class="dash-nav-option">
-					<label>
+					<label style="display:block; padding-bottom:6px;">
 						<input type="checkbox" id="dash-hide-nav" <?php echo dash_hide_nav_with_simplepress() ? 'checked' : ''; ?>>
 						<?php echo i18n_r('Dashboard/lang_Hide_nav_simplepress'); ?>
+					</label>
+					<label style="display:block; padding-bottom:6px;">
+						<input type="checkbox" id="dash-hide-sp-nav" <?php echo dash_hide_simplepress_nav() ? 'checked' : ''; ?>>
+						<?php echo i18n_r('Dashboard/lang_Hide_sp_nav'); ?>
 					</label>
 					<p class="gs-settings-hint">
 						<?php echo i18n_r('Dashboard/lang_Simplepress_grid_hint'); ?>
@@ -892,11 +918,13 @@ function dash_settings() {
 			return { id: n.id, x: n.x, y: n.y, w: n.w, h: n.h };
 		});
 		var hideNavEl = document.getElementById('dash-hide-nav');
+		var hideSpNavEl = document.getElementById('dash-hide-sp-nav');
 		var themeEl = document.getElementById('dash-theme-select');
 		var payload = JSON.stringify({
 			enabled: enabledIds,
 			grid: gridData,
 			hide_nav_simplepress: (hideNavEl && hideNavEl.checked) ? 1 : 0,
+			hide_sp_nav: (hideSpNavEl && hideSpNavEl.checked) ? 1 : 0,
 			theme: themeEl ? themeEl.value : ''
 		});
 		var xhr = new XMLHttpRequest();

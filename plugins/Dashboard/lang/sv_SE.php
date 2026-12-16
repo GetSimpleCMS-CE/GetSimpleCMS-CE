@@ -53,6 +53,7 @@ $i18n = [
 	'lang_Could_not_load_db'	=> 'Kunde inte ladda moduldatabasen. Kontrollera att din server kan ansluta till internet.',
 	
 	'lang_Hide_nav_simplepress' => 'Dölj fliken Dashboard i administrationsmenyn',
+	'lang_Hide_sp_nav' 			=> 'Dölj fliken SimplePress i adminmenyn',
 	'lang_Simplepress_grid_hint' => 'SimplePress är aktivt och dess kontrollpanel använder det här rutnätet. Hantera namngivna rutnät, dolda widgetar och anpassade bredder i SimplePress',
 	'lang_Simplepress_grid_link' => 'Dashboard-rutnät →',
 	

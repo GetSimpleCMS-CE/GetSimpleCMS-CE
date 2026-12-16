@@ -53,6 +53,7 @@ $i18n	= [
 	'lang_Could_not_load_db'	=> 'モジュールデータベースを読み込めませんでした。サーバーがインターネットに接続できるか確認してください。',
 	
 	'lang_Hide_nav_simplepress' => '管理画面のナビゲーションバーでダッシュボードタブを非表示にする',
+	'lang_Hide_sp_nav' 			=> '管理画面のナビゲーションバーにあるSimplePressタブを非表示にする',
 	'lang_Simplepress_grid_hint' => 'SimplePressが有効で、ダッシュボードではこのグリッドが使用されています。名前付きグリッド、非表示ウィジェット、カスタム幅はSimplePressで管理できます',
 	'lang_Simplepress_grid_link' => 'ダッシュボードグリッド →',
 	
