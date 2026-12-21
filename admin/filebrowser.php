@@ -41,12 +41,15 @@ if (empty($_SESSION['fb_upload_token'])) {
 }
 $fbUploadToken = $_SESSION['fb_upload_token'];
 
-// Extensions we will never allow to be uploaded here, regardless of what
-// the server's own upload settings permit.
-$fbBlockedExts = [
-	'php','php2','php3','php4','php5','php7','php8','phtml','pht','phar',
-	'cgi','pl','py','sh','bash','exe','com','bat','cmd','msi','dll','so',
-	'asp','aspx','jsp','jspx','vbs','ps1','ini','htaccess','htpasswd','cer','crt'
+// Explicit allowlist of safe media, document, and archive extensions permitted
+// for upload through the CKEditor file browser.
+$fbAllowedExts = [
+	'jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico',
+	'pdf', 'txt', 'md', 'csv', 'rtf',
+	'doc', 'docx', 'odt', 'xls', 'xlsx', 'ods', 'ppt', 'pptx', 'odp',
+	'zip', 'tar', 'gz',
+	'mp3', 'wav', 'ogg', 'm4a',
+	'mp4', 'webm', 'mov'
 ];
 
 function fb_sanitize_filename($name) {
@@ -192,7 +195,7 @@ if (isset($_POST['fb_action']) && $_POST['fb_action'] === 'upload') {
 		}
 
 		$ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-		if ($ext === '' || in_array($ext, $fbBlockedExts, true)) {
+		if ($ext === '' || !in_array($ext, $fbAllowedExts, true)) {
 			$results[] = ['name' => $origName, 'ok' => false, 'msg' => 'File type not allowed.'];
 			continue;
 		}
@@ -468,7 +471,7 @@ $urlPath="";
 				row.innerHTML =
 					'<span class="fb-up-name">' + file.name + '</span>' +
 					'<span class="fb-up-bar"><span class="fb-up-bar-fill"></span></span>' +
-					'<span class="fb-up-status">…</span>';
+					'<span class="fb-up-status">â€¦</span>';
 				uploadList.appendChild(row);
 
 				var fill   = row.querySelector('.fb-up-bar-fill');
