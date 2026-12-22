@@ -792,14 +792,18 @@ function ckeditor_add_page_link(){
  * @param string $parent
  * @param string $menu
  * @param int $level
+ * @param array|null $rootUrls Optional whitelist of top-level page URLs to render
  * 
  * @returns string
  */
-function get_pages_menu($parent, $menu,$level) {
+function get_pages_menu($parent, $menu,$level, $rootUrls = null) {
 	global $pagesSorted;
 	
 	$items=[];
 	foreach ($pagesSorted as $page) {
+		if ($level == 0 && $rootUrls !== null && !isset($rootUrls[(string)$page['url']])) {
+			continue;
+		}
 		if ($page['parent']==$parent){
 			$items[(string)$page['url']]=$page;
 		}	
@@ -839,7 +843,7 @@ function get_pages_menu($parent, $menu,$level) {
 				$menu .= '<td class="delete" ></td>';
 			}
 			$menu .= '</tr>';
-			$menu = get_pages_menu((string)$page['url'], $menu,$level+1);
+			$menu = get_pages_menu((string)$page['url'], $menu,$level+1, $rootUrls);
 		}
 	}
 	return $menu;

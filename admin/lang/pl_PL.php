@@ -62,6 +62,10 @@ $i18n = [
 "TOGGLE_STATUS"	  		=>	"Status strony w menu",
 "TOTAL_PAGES"	    	=>	"- stron ogółem",
 "ALL_PAGES"		    	=>	"Wszystkie strony",
+"PREVIOUS_PAGE"			=>	"Poprzednia",
+"NEXT_PAGE"				=>	"Następna",
+"PAGE_OF"				=>	"Strona %s z %s",
+"SHOWING_PAGES"			=>	"wyświetlane %s z %s stron",
 
 	/* 
 	 * For: edit.php
@@ -225,6 +229,8 @@ $i18n = [
 "CONFIRM_PASSWORD"		=>	"Potwierdź hasło",
 "PASSWORD_NO_MATCH"		=>	"Hasła nie pasują do siebie",
 "PERMALINK" 			=> 	"Struktura przyjaznych URL",
+"PAGES_PER_PAGE"		=> 	"Strony na stronę w panelu",
+"PAGES_PER_PAGE_DESC"	=> 	"Liczba stron najwyższego poziomu wyświetlanych na jednej stronie w Zarządzaniu stronami (0 wyłącza paginację).",
 "MORE" 					=> 	"Więcej...",
 "HELP" 					=> 	"Pomoc",
 "FLUSHCACHE"      		=>  "Wyczyść pamięć podręczną <em>cache</em>",

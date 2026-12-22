@@ -142,6 +142,7 @@ if(isset($_POST['submitted'])) {
 		$xmls->addChild('TEMPLATE', 'ResponsiveCE');
 		$xmls->addChild('PRETTYURLS', '');
 		$xmls->addChild('PERMALINK', '');
+		$xmls->addChild('PAGES_PER_PAGE', '20');
 		if (! XMLsave($xmls, GSDATAOTHERPATH . $file) ) {
 			$kill = i18n_r('CHMOD_ERROR');
 		}

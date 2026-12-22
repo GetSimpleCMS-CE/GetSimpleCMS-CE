@@ -8,3 +8,4 @@
 - Added SQLite storage selection during installation; default entries are written directly to the selected engine.
 - Added XML to SQLite migration and export back to XML in the Health Check storage panel, including a pre-migration ZIP archive.
 - Preserved backward compatibility with unmodified XML plugins using a temporary per-request workspace synchronized back to SQLite; plugins with their own database files remain file-based.
+- Added pagination to Page Management with a configurable "Pages per page in admin" setting (default 20, 0 disables pagination) and server-side page filtering.

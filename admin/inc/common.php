@@ -170,9 +170,11 @@ if (file_exists($thisfilew)) {
 	$TEMPLATE = $dataw->TEMPLATE;
 	$PRETTYURLS = $dataw->PRETTYURLS;
 	$PERMALINK = $dataw->PERMALINK;
+	$PAGES_PER_PAGE = (isset($dataw->PAGES_PER_PAGE) && $dataw->PAGES_PER_PAGE !== '') ? (int)$dataw->PAGES_PER_PAGE : 20;
 } else {
 	$SITENAME = '';
 	$SITEURL = '';
+	$PAGES_PER_PAGE = 20;
 } 
 
 /** grab user data */
@@ -258,7 +260,7 @@ if(isset($TIMEZONE) && function_exists('date_default_timezone_set') && ($TIMEZON
 /**
  * Variable Globalization
  */
-global $SITENAME, $SITEURL, $TEMPLATE, $TIMEZONE, $LANG, $SALT, $i18n, $USR, $PERMALINK, $GSADMIN, $components, $EDTOOL, $EDOPTIONS, $EDLANG, $EDHEIGHT;
+global $SITENAME, $SITEURL, $TEMPLATE, $TIMEZONE, $LANG, $SALT, $i18n, $USR, $PERMALINK, $PAGES_PER_PAGE, $GSADMIN, $components, $EDTOOL, $EDOPTIONS, $EDLANG, $EDHEIGHT;
 
 /** grab authorization and security data */
 if (defined('GSUSECUSTOMSALT')) {

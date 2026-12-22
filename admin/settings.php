@@ -100,6 +100,13 @@ if(isset($_POST['submitted'])) {
 	if(isset($_POST['permalink'])) { 
 		$PERMALINK = trim($_POST['permalink']); 
 	}
+	if(isset($_POST['pages_per_page'])) { 
+		$PAGES_PER_PAGE = (int)$_POST['pages_per_page'];
+		if ($PAGES_PER_PAGE < 0) $PAGES_PER_PAGE = 0;
+		if ($PAGES_PER_PAGE > 1000) $PAGES_PER_PAGE = 1000;
+	} else {
+		$PAGES_PER_PAGE = 20;
+	}
 	if(isset($_POST['template'])) { 
 		$TEMPLATE = $_POST['template']; 
 	}
@@ -174,6 +181,7 @@ if(isset($_POST['submitted'])) {
 		$note->addCData($TEMPLATE);
 		$xmls->addChild('PRETTYURLS', $PRETTYURLS);
 		$xmls->addChild('PERMALINK', var_out($PERMALINK));
+		$xmls->addChild('PAGES_PER_PAGE', (int)$PAGES_PER_PAGE);
 		
 		exec_action('settings-website');
 		
@@ -259,6 +267,12 @@ get_template('header', cl($SITENAME).' &raquo; '.i18n_r('GENERAL_SETTINGS'));
 				
 		<div class="leftsec">
 			<p><label for="permalink"  class="clearfix"><?php i18n('PERMALINK');?>: <span class="right"><a href="https://github.com/GetSimpleCMS-CE/GetSimpleCMS-CE/wiki/Settings" target="_blank" ><?php i18n('MORE');?></a></span></label><input class="text" name="permalink" id="permalink" type="text" placeholder="%parent%/%slug%/" value="<?php if(isset($PERMALINK)) { echo var_out($PERMALINK); } ?>" /></p>
+		</div>
+		<div class="rightsec">
+			<p><label for="pages_per_page"><?php i18n('PAGES_PER_PAGE');?>:</label><input class="text" name="pages_per_page" id="pages_per_page" type="number" min="0" max="1000" value="<?php echo (int)$PAGES_PER_PAGE; ?>" /><span style="margin:3px 0 0 0;font-size:11px;color:#999;display:block;"><?php i18n('PAGES_PER_PAGE_DESC');?></span></p>
+		</div>
+		<div class="clear"></div>
+		<div class="leftsec">
 		<a id="flushcache" class="button" href="?flushcache"><?php i18n('FLUSHCACHE'); ?></a>
 		</div>
 		<div class="clear"></div>

@@ -482,29 +482,39 @@ jQuery(document).ready(function () {
 		$(this).toggleClass('current');
 		filterSearchInput.find('#q').focus();
 	});
-	$("#filter-search #q").keydown(function ($e) {
-		if ($e.keyCode == 13) {
-			$e.preventDefault();
-		}
-	});
-	$("#editpages tr:has(td.pagetitle)").each(function () {
-		var t = $(this).find('td.pagetitle').text().toLowerCase();
-		$("<td class='indexColumn'></td>").hide().text(t).appendTo(this);
-	});
-	$("#filter-search #q").keyup(function () {
-		var s = $(this).val().toLowerCase().split(" ");
-		$("#editpages tr:hidden").show();
-		$.each(s, function () {
-			$("#editpages tr:visible .indexColumn:not(:contains('" + this + "'))").parent().hide();
+	if ($("#filter-search #q").data("server-filter")) {
+		// Server-side filtering with pagination: allow Enter to submit the form,
+		// and let the cancel link navigate normally.
+		$("#filter-search #q").keydown(function ($e) {
+			if ($e.keyCode == 13) {
+				$(this).closest("form").submit();
+			}
 		});
-	});
-	$("#filter-search .cancel").live("click", function ($e) {
-		$e.preventDefault();
-		$("#editpages tr").show();
-		$('#filtertable').toggleClass('current');
-		filterSearchInput.find('#q').val('');
-		filterSearchInput.slideUp();
-	});
+	} else {
+		$("#filter-search #q").keydown(function ($e) {
+			if ($e.keyCode == 13) {
+				$e.preventDefault();
+			}
+		});
+		$("#editpages tr:has(td.pagetitle)").each(function () {
+			var t = $(this).find('td.pagetitle').text().toLowerCase();
+			$("<td class='indexColumn'></td>").hide().text(t).appendTo(this);
+		});
+		$("#filter-search #q").keyup(function () {
+			var s = $(this).val().toLowerCase().split(" ");
+			$("#editpages tr:hidden").show();
+			$.each(s, function () {
+				$("#editpages tr:visible .indexColumn:not(:contains('" + this + "'))").parent().hide();
+			});
+		});
+		$("#filter-search .cancel").live("click", function ($e) {
+			$e.preventDefault();
+			$("#editpages tr").show();
+			$('#filtertable').toggleClass('current');
+			filterSearchInput.find('#q').val('');
+			filterSearchInput.slideUp();
+		});
+	}
  
  
 	//create new folder in upload.php

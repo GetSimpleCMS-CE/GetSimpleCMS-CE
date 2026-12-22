@@ -62,6 +62,10 @@ $i18n = [
 	"TOGGLE_STATUS"			=>	"Toggle Status",
 	"TOTAL_PAGES"			=>	"total pages",
 	"ALL_PAGES"				=>	"Pages",
+	"PREVIOUS_PAGE"			=>	"Previous",
+	"NEXT_PAGE"				=>	"Next",
+	"PAGE_OF"				=>	"Page %s of %s",
+	"SHOWING_PAGES"			=>	"showing %s of %s pages",
 
 	/* 
 	 * For: edit.php
@@ -225,6 +229,8 @@ $i18n = [
 	"CONFIRM_PASSWORD"		=>	"Confirm Password",
 	"PASSWORD_NO_MATCH"		=>	"Passwords do not match",
 	"PERMALINK" 			=> 	"Custom Permalink Structure",
+	"PAGES_PER_PAGE"		=> 	"Pages per page in admin",
+	"PAGES_PER_PAGE_DESC"	=> 	"Number of top-level pages shown per page in Page Management (0 disables pagination).",
 	"MORE" 					=> 	"more",
 	"HELP" 					=> 	"help",
 	"FLUSHCACHE"			=>  "Flush All Caches",
