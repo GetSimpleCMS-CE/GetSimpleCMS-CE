@@ -34,6 +34,15 @@ $selected_admin_plugin = (isset($_GET['admin_plugin']) && in_array($_GET['admin_
 	? $_GET['admin_plugin']
 	: 'massiveAdmin.php';
 
+$sqlite_available = extension_loaded('sqlite3') && class_exists('SQLite3');
+$allowed_storage = ['xml', 'sqlite'];
+$selected_storage = (isset($_GET['storage']) && in_array($_GET['storage'], $allowed_storage, true))
+	? $_GET['storage']
+	: 'xml';
+if ($selected_storage === 'sqlite' && !$sqlite_available) {
+	$selected_storage = 'xml';
+}
+
 # variable setup
 
 // attempt to fix permissions issues
@@ -104,7 +113,7 @@ if (count($lang_array) == 1) {
 	sort($lang_array);
 	$count="0"; $sel = ''; 
 	$langs = '<label for="lang" >'.i18n_r('SELECT_LANGUAGE').':</label>';
-	$langs .= '<select name="lang" id="lang" style="width:100%; padding:10px; border:solid 1px #ddd; background:#fff; margin-bottom:5px;" class="text" onchange="var ap = document.getElementById(\'admin_plugin\'); window.location=\'install.php?lang=\' + encodeURIComponent(this.value) + (ap ? \'&admin_plugin=\' + encodeURIComponent(ap.value) : \'\');">';
+	$langs .= '<select name="lang" id="lang" style="width:100%; padding:10px; border:solid 1px #ddd; background:#fff; margin-bottom:5px;" class="text" onchange="var ap = document.getElementById(\'admin_plugin\'); var st = document.getElementById(\'storage\'); window.location=\'install.php?lang=\' + encodeURIComponent(this.value) + (ap ? \'&admin_plugin=\' + encodeURIComponent(ap.value) : \'\') + (st ? \'&storage=\' + encodeURIComponent(st.value) : \'\');">';
 	
 	foreach ($lang_array as $larray) {
 		if ($LANG == $larray) { $sel="selected";}
@@ -115,31 +124,6 @@ if (count($lang_array) == 1) {
 	$langs .= '</select><br />';
 } else {
 	$langs = '<b>'.i18n_r('LANGUAGE').'</b>:  <code style="color:red;">'.i18n_r('NONE').'</code>   ';
-}
-
-# salt value generation
-$api_file = GSDATAOTHERPATH.'authorization.xml';
-
-if (! file_exists($api_file)) {
-	if (defined('GSUSECUSTOMSALT')) {
-		$saltval = sha1(GSUSECUSTOMSALT);
-	} else {
-		$saltval = generate_salt();
-	}
-	$xml = new SimpleXMLExtended('<?xml version="1.0" encoding="UTF-8"?><item></item>');	
-	$note = $xml->addChild('apikey');
-	$note->addCData($saltval);
-	if(! XMLsave($xml, $api_file) ){
-			$kill = i18n_r('CHMOD_ERROR');
-	}
-}
-
-# get salt value
-$data = getXML($api_file);
-$APIKEY = $data->apikey;
-
-if(empty($APIKEY)){
-		$kill = i18n_r('CHMOD_ERROR');
 }
 
 get_template('header', $site_full_name.' CE &raquo; '. i18n_r('INSTALLATION') ); 
@@ -312,6 +296,12 @@ get_template('header', $site_full_name.' CE &raquo; '. i18n_r('INSTALLATION') );
 				<select name="admin_plugin" id="admin_plugin" style="width:100%;padding:10px;border:solid 1px #ddd; background:#fff;margin-bottom:5px;">
 					<option value="massiveAdmin.php" <?php echo ($selected_admin_plugin === 'massiveAdmin.php') ? 'selected' : ''; ?>><?php i18n('MASSIVEADMIN');?></option>
 					<option value="simplepress.php" <?php echo ($selected_admin_plugin === 'simplepress.php') ? 'selected' : ''; ?>><?php i18n('SIMPLEPRESS');?> (SQLite3)</option>
+				</select>
+
+				<label for="storage">Storage engine: </label>
+				<select name="storage" id="storage" style="width:100%;padding:10px;border:solid 1px #ddd; background:#fff;margin-bottom:5px;">
+					<option value="xml" <?php echo ($selected_storage === 'xml') ? 'selected' : ''; ?>>XML files (classic)</option>
+					<option value="sqlite" <?php echo ($selected_storage === 'sqlite') ? 'selected' : ''; ?> <?php echo $sqlite_available ? '' : 'disabled'; ?>>SQLite3 database<?php echo $sqlite_available ? '' : ' (SQLite3 extension not available)'; ?></option>
 				</select>
  
 				<p><input class="submit" type="submit" name="continue" value="<?php i18n('CONTINUE_SETUP');?> &raquo;" /></p>

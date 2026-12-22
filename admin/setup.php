@@ -8,6 +8,16 @@
  * @subpackage Installation
  */
 
+# storage engine selection must be known before common.php initializes storage
+$requested_storage = isset($_POST['storage']) ? $_POST['storage'] : (isset($_GET['storage']) ? $_GET['storage'] : 'xml');
+if (!in_array($requested_storage, ['xml', 'sqlite'], true)) $requested_storage = 'xml';
+if ($requested_storage === 'sqlite' && !(extension_loaded('sqlite3') && class_exists('SQLite3'))) {
+	$requested_storage = 'xml';
+}
+if ($requested_storage === 'sqlite' && !defined('GSSTORAGE')) {
+	define('GSSTORAGE', 'sqlite');
+}
+
 # setup inclusions
 $load['plugin'] = true;
 if(isset($_POST['lang']) && trim($_POST['lang']) != '') {
@@ -34,6 +44,31 @@ $random = null;
 $success = false; // success true show message if message
 $fullpath = suggest_site_path();	
 $path_parts = suggest_site_path(true);   
+
+$selected_storage = $requested_storage;
+
+# create the authorization/salt file in the selected storage engine
+$api_file = GSDATAOTHERPATH . 'authorization.xml';
+if (!file_exists($api_file)) {
+	if (defined('GSUSECUSTOMSALT')) {
+		$saltval = sha1(GSUSECUSTOMSALT);
+	} else {
+		$saltval = generate_salt();
+	}
+	$xml = new SimpleXMLExtended('<?xml version="1.0" encoding="UTF-8"?><item></item>');
+	$note = $xml->addChild('apikey');
+	$note->addCData($saltval);
+	if (!XMLsave($xml, $api_file)) {
+		$kill = i18n_r('CHMOD_ERROR');
+	}
+}
+$api_data = getXML($api_file);
+$APIKEY = $api_data ? (string) $api_data->apikey : '';
+if ($APIKEY === '') {
+	$kill = i18n_r('CHMOD_ERROR');
+} else {
+	$SALT = $APIKEY;
+}
 
 # validate selected admin plugin (preserved from install.php and across reloads)
 $allowed_admin_plugins = ['massiveAdmin.php', 'simplepress.php'];
@@ -168,6 +203,11 @@ if(isset($_POST['submitted'])) {
 				$err .= sprintf(i18n_r('MOVE_TEMPCONFIG_ERROR'), 'temp.gsconfig.php', 'gsconfig.php') . '<br />';
 			}
 		}
+		if ($err == '') {
+			if (!gs_storage_write_engine_config($selected_storage)) {
+				$err .= i18n_r('CHMOD_ERROR') . '<br />';
+			}
+		}
 		
 		# write smtp.xml if SMTP was configured in the setup form
 		if (!empty($_POST['smtp_enabled']) && function_exists('gs_save_smtp_config')) {
@@ -277,6 +317,7 @@ get_template('header', $site_full_name.' &raquo; '. i18n_r('INSTALLATION'));
 				<input name="siteurl" type="hidden" value="<?php echo $fullpath; ?>" />
 				<input name="lang" type="hidden" value="<?php echo $LANG; ?>" />
 				<input name="admin_plugin" type="hidden" value="<?php echo htmlspecialchars($selected_admin_plugin, ENT_QUOTES, 'UTF-8'); ?>" />
+				<input name="storage" type="hidden" value="<?php echo htmlspecialchars($selected_storage, ENT_QUOTES, 'UTF-8'); ?>" />
 				<p><label for="sitename" ><?php i18n('LABEL_WEBSITE'); ?>:</label><input class="text" id="sitename" name="sitename" type="text" value="<?php if(isset($_POST['sitename'])) { echo $_POST['sitename']; } ?>" /></p>
 				<p><label for="user" ><?php i18n('LABEL_USERNAME'); ?>:</label><input class="text" name="user" id="user" type="text" value="<?php if(isset($_POST['user'])) { echo $_POST['user']; } ?>" /></p>
 				<p><label for="email" ><?php i18n('LABEL_EMAIL'); ?>:</label><input class="text" name="email" id="email" type="email" value="<?php if(isset($_POST['email'])) { echo $_POST['email']; } ?>" /></p>

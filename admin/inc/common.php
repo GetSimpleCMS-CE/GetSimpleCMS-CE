@@ -89,6 +89,9 @@ if(!is_frontend()){
 	}
 }
 
+require_once(__DIR__ . '/storage.php');
+gs_storage_bootstrap();
+
 // definition defaults
 
 if(!defined('GSUPLOADSLC'))	define('GSUPLOADSLC',true);
@@ -110,17 +113,17 @@ define('GSADMINPATH', get_admin_path());
 define('GSADMININCPATH', GSADMINPATH. 'inc/');
 define('GSPLUGINPATH', GSROOTPATH. 'plugins/');
 define('GSLANGPATH', GSADMINPATH. 'lang/');
-define('GSDATAPATH', GSROOTPATH. 'data/');
-define('GSDATAOTHERPATH', GSROOTPATH. 'data/other/');
-define('GSDATAPAGESPATH', GSROOTPATH. 'data/pages/');
+define('GSDATAPATH', gs_storage_constant_path('GSDATAPATH', GSROOTPATH. 'data/'));
+define('GSDATAOTHERPATH', gs_storage_constant_path('GSDATAOTHERPATH', GSROOTPATH. 'data/other/'));
+define('GSDATAPAGESPATH', gs_storage_constant_path('GSDATAPAGESPATH', GSROOTPATH. 'data/pages/'));
 define('GSDATAUPLOADPATH', GSROOTPATH. 'data/uploads/');
 define('GSTHUMBNAILPATH', GSROOTPATH. 'data/thumbs/');
-define('GSBACKUPSPATH', GSROOTPATH. 'backups/');
+define('GSBACKUPSPATH', gs_storage_constant_path('GSBACKUPSPATH', GSROOTPATH. 'backups/'));
 define('GSTHEMESPATH', GSROOTPATH. 'theme/');
-define('GSUSERSPATH', GSROOTPATH. 'data/users/');
-define('GSBACKUSERSPATH', GSROOTPATH. 'backups/users/');
+define('GSUSERSPATH', gs_storage_constant_path('GSUSERSPATH', GSROOTPATH. 'data/users/'));
+define('GSBACKUSERSPATH', gs_storage_constant_path('GSBACKUSERSPATH', GSROOTPATH. 'backups/users/'));
 define('GSCACHEPATH', GSROOTPATH. 'data/cache/');
-define('GSAUTOSAVEPATH', GSROOTPATH. 'data/pages/autosave/');
+define('GSAUTOSAVEPATH', gs_storage_constant_path('GSAUTOSAVEPATH', GSROOTPATH. 'data/pages/autosave/'));
 define('GSHOMEPATH', GSROOTPATH. '/');
 
 $reservedSlugs = [$GSADMIN, 'data', 'theme', 'plugins', 'backups'];

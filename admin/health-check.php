@@ -16,6 +16,34 @@ include('inc/common.php');
 login_cookie_check();
 $php_modules = get_loaded_extensions();
 
+# Storage engine migration actions
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['gs_storage_action'])) {
+	if (!defined('GSNOCSRF') || GSNOCSRF == false) {
+		$nonce = isset($_POST['nonce']) ? $_POST['nonce'] : '';
+		if (!check_nonce($nonce, 'gs_storage', 'health-check.php')) {
+			die('CSRF detected!');
+		}
+	}
+	$action = $_POST['gs_storage_action'];
+	if ($action === 'to_sqlite') {
+		$res = gs_storage_migrate_to_sqlite();
+		if (!empty($res['ok'])) {
+			$q = 'storage_migrated=1&files=' . (int) $res['files'];
+			if (!empty($res['archive'])) $q .= '&archive=' . urlencode($res['archive']);
+			redirect('health-check.php?' . $q);
+		} else {
+			redirect('health-check.php?storage_error=' . urlencode($res['error']));
+		}
+	} elseif ($action === 'to_xml') {
+		$res = gs_storage_migrate_to_xml();
+		if (!empty($res['ok'])) {
+			redirect('health-check.php?storage_reverted=1&files=' . (int) $res['files']);
+		} else {
+			redirect('health-check.php?storage_error=' . urlencode($res['error']));
+		}
+	}
+}
+
 get_template('header', cl($SITENAME).' &raquo; '.i18n_r('SUPPORT').' &raquo; '.i18n_r('WEB_HEALTH_CHECK')); 
 
 ?>
@@ -161,6 +189,48 @@ get_template('header', cl($SITENAME).' &raquo; '.i18n_r('SUPPORT').' &raquo; '.i
 	?>
 			</table>
 			<p class="hint"><?php echo sprintf(i18n_r('REQS_MORE_INFO'), "https://github.com/GetSimpleCMS-CE/GetSimpleCMS-CE/wiki/Server-Requirements"); ?></p>
+
+			<h3>Storage engine</h3>
+			<table class="highlight healthcheck">
+				<?php if (isset($_GET['storage_migrated'])): ?>
+					<tr><td colspan="2"><span class="OKmsg">Data migrated to SQLite: <?php echo (int) $_GET['files']; ?> files.<?php if (!empty($_GET['archive'])): ?> Backup archive: <code><?php echo htmlspecialchars($_GET['archive'], ENT_QUOTES, 'UTF-8'); ?></code><?php endif; ?></span></td></tr>
+				<?php elseif (isset($_GET['storage_reverted'])): ?>
+					<tr><td colspan="2"><span class="OKmsg">Data exported back to XML files: <?php echo (int) $_GET['files']; ?> files.</span></td></tr>
+				<?php elseif (isset($_GET['storage_error'])): ?>
+					<tr><td colspan="2"><span class="ERRmsg"><?php echo htmlspecialchars($_GET['storage_error'], ENT_QUOTES, 'UTF-8'); ?></span></td></tr>
+				<?php endif; ?>
+				<tr>
+					<td style="width:380px;">Active engine</td>
+					<td><b><?php echo gs_storage_engine() === 'sqlite' ? 'SQLite' : 'XML files'; ?></b>
+					<?php if (gs_storage_engine() === 'sqlite'): ?> - <code>data/gsdata.sqlite</code><?php endif; ?></td>
+				</tr>
+				<tr>
+					<td>SQLite3 extension</td>
+					<td><?php echo gs_storage_sqlite_available() ? '<span class="OKmsg">Installed - OK</span>' : '<span class="WARNmsg">Not installed</span>'; ?></td>
+				</tr>
+				<tr>
+					<td>Storage action</td>
+					<td>
+						<?php if (gs_storage_engine() === 'xml'): ?>
+							<?php if (gs_storage_sqlite_available()): ?>
+								<form method="post" action="health-check.php" style="margin:0;" onsubmit="return confirm('Migrate all XML data and plugin data to SQLite? A backup archive of the migrated files will be created first.');">
+									<input type="hidden" name="gs_storage_action" value="to_sqlite" />
+									<input type="hidden" name="nonce" value="<?php echo get_nonce('gs_storage', 'health-check.php'); ?>" />
+									<button type="submit" class="submit">Migrate to SQLite</button>
+								</form>
+							<?php else: ?>
+								<span class="WARNmsg">SQLite3 extension is required to migrate.</span>
+							<?php endif; ?>
+						<?php else: ?>
+							<form method="post" action="health-check.php" style="margin:0;" onsubmit="return confirm('Export all SQLite data back to XML files and switch to XML storage?');">
+								<input type="hidden" name="gs_storage_action" value="to_xml" />
+								<input type="hidden" name="nonce" value="<?php echo get_nonce('gs_storage', 'health-check.php'); ?>" />
+								<button type="submit" class="submit">Export back to XML</button>
+							</form>
+						<?php endif; ?>
+					</td>
+				</tr>
+			</table>
 
 			<h3><?php i18n('DATA_FILE_CHECK');?></h3>
 			<table class="highlight healthcheck">
