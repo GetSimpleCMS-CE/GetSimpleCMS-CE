@@ -5,7 +5,7 @@
  *
  * Date: 		2009.09.10
  * Revision:	2026.12.15
- * Version:		GetSimple 3.3.23 CE
+ * Version:		GetSimple 3.3.30 CE
  * Translators: GS Team
  *
  * @package GetSimple

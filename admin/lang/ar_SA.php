@@ -5,7 +5,7 @@
  *
  * التاريخ: 		2009.09.10
  * المراجعة:		2026.12.15
- * الإصدار:			GetSimple 3.3.23 CE
+ * الإصدار:			GetSimple 3.3.30 CE
  * المترجمون:		GS Team
  *
  * @package GetSimple
