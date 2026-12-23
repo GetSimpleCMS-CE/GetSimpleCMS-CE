@@ -3,7 +3,7 @@
  * Module Name: Site Overview
  * Module ID: siteoverview
  * Description: Displays page, upload, and user count at a glance.
- * Version: 1.1
+ * Version: 1.2
  * Default W: 12
  * Default H: 2
  */
@@ -21,7 +21,7 @@ $page_count   = defined('GSDATAPAGESPATH') ? count(glob(GSDATAPAGESPATH . '*.xml
 $user_count   = defined('GSUSERSPATH') ? count(glob(GSUSERSPATH . '*.xml') ?: array()) : 0;
 
 if (!function_exists('dash_sov_count_files')) {
-	function dash_sov_count_files($dir, $depth = 1, $max_depth = 3) {
+	function dash_sov_count_files($dir, $depth = 1, $max_depth = 20) {
 		$count = 0;
 		$items = @scandir($dir);
 		if (!$items) return 0;
@@ -30,7 +30,7 @@ if (!function_exists('dash_sov_count_files')) {
 			$path = $dir . $item;
 			if (is_dir($path)) {
 				if ($depth < $max_depth) $count += dash_sov_count_files($path . '/', $depth + 1, $max_depth);
-			} elseif (is_file($path)) {
+			} elseif (is_file($path) && strtolower($item) !== 'index.php') {
 				$count++;
 			}
 		}
@@ -47,7 +47,8 @@ if (defined('GSDATAUPLOADPATH')) {
 
 	if (is_file($sov_cache)) {
 		$c = json_decode((string)@file_get_contents($sov_cache), true);
-		if (is_array($c) && isset($c['t'], $c['mtime'], $c['count'])
+		if (is_array($c) && isset($c['v'], $c['t'], $c['mtime'], $c['count'])
+			&& $c['v'] === 2
 			&& (time() - (int)$c['t']) < 300 && (int)$c['mtime'] === $sov_mtime) {
 			$upload_count = (int)$c['count'];
 			$sov_hit = true;
@@ -57,7 +58,7 @@ if (defined('GSDATAUPLOADPATH')) {
 		$upload_count = dash_sov_count_files(GSDATAUPLOADPATH);
 		if (!is_dir($sov_dir)) @mkdir($sov_dir, 0755, true);
 		@file_put_contents($sov_cache, json_encode(array(
-			't' => time(), 'mtime' => $sov_mtime, 'count' => $upload_count,
+			'v' => 2, 't' => time(), 'mtime' => $sov_mtime, 'count' => $upload_count,
 		)), LOCK_EX);
 	}
 }
