@@ -414,6 +414,9 @@ function sanitize_svg($svg_content, $strip_styles = false) {
 	
 	// Trim leading/trailing whitespace from SVG content
 	$svg_content = trim($svg_content);
+	if ($svg_content === '') {
+		return false;
+	}
 
 	if (preg_match('/<!DOCTYPE|<!ENTITY/i', $svg_content)) {
 		return false;
@@ -427,6 +430,11 @@ function sanitize_svg($svg_content, $strip_styles = false) {
 	
 	libxml_clear_errors();
 	
+	// Reject any DOCTYPE. The text check above misses other encodings such as UTF-16.
+	if ($dom->doctype !== null) {
+		return false;
+	}
+	
 	// Get the root element
 	$root = $dom->documentElement;
 	
@@ -437,11 +445,20 @@ function sanitize_svg($svg_content, $strip_styles = false) {
 	
 	// Recursive function to sanitize nodes
 	$sanitize_node = function($node) use (&$sanitize_node, $allowed_elements, $allowed_attributes, $forbidden_elements, $forbidden_attributes, $forbidden_protocols) {
-		// Skip text nodes, comments, and CDATA sections (they contain safe text/CSS)
+		// Keep text and CDATA sections (they contain safe text/CSS)
 		if ($node->nodeType === XML_TEXT_NODE || 
-		    $node->nodeType === XML_COMMENT_NODE || 
 		    $node->nodeType === XML_CDATA_SECTION_NODE) {
 			return true;
+		}
+		
+		// Remove comments, processing instructions and anything else that is not an element.
+		if ($node->nodeType !== XML_ELEMENT_NODE) {
+			return false;
+		}
+		
+		// Only SVG elements (or elements with no namespace) are allowed
+		if ($node->namespaceURI !== null && $node->namespaceURI !== 'http://www.w3.org/2000/svg') {
+			return false;
 		}
 		
 		// Check if element is forbidden
@@ -501,9 +518,19 @@ function sanitize_svg($svg_content, $strip_styles = false) {
 					continue;
 				}
 				
-				if ($attr_name === 'attributename' && preg_match('/^(href|xlink:href|on[a-z]+)$/i', trim($attr_value))) {
+				// Animations must not target links or event handlers, whatever namespace prefix is used
+				if ($attr_name === 'attributename' && preg_match('/(^|:)\s*(href|on[a-z]+)$/i', trim($attr_value))) {
 					$attributes_to_remove[] = $attr;
 					continue;
+				}
+
+				// Animation values can be written into other attributes, so check them for script URLs
+				if (in_array($attr_name, ['values', 'from', 'to', 'by'])) {
+					$normalised_value = preg_replace('/[\x00-\x20]+/', '', $attr_value);
+					if (preg_match('/(^|;)(javascript|vbscript|data):/i', $normalised_value)) {
+						$attributes_to_remove[] = $attr;
+						continue;
+					}
 				}
 
 				// Check attribute value for dangerous protocols (only for href/xlink:href attributes)
@@ -560,16 +587,8 @@ function sanitize_svg($svg_content, $strip_styles = false) {
 		return false;
 	}
 	
-	// Return sanitized SVG
-	$sanitized = $dom->saveXML($dom->documentElement);
-	
-	// Additional regex-based cleanup for any remaining dangerous patterns
-	$sanitized = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $sanitized);
-	$sanitized = preg_replace('/on\w+\s*=\s*["\'][^"\']*["\']/i', '', $sanitized);
-	$sanitized = preg_replace('/javascript:/i', '', $sanitized);
-	$sanitized = preg_replace('/data:text\/html/i', '', $sanitized);
-	
-	return $sanitized;
+	// Return sanitized SVG.
+	return $dom->saveXML($dom->documentElement);
 }
 
 /**
