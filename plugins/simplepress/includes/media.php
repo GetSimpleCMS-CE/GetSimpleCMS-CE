@@ -421,9 +421,16 @@ if (!function_exists('sp_media_sanitize_svg')) {
 
         $blocked_tags = [
             'script', 'foreignobject', 'iframe', 'embed', 'object', 'link', 'meta',
-            'animate', 'set', 'animatetransform', 'animatemotion',
             'handler', 'listener',
         ];
+
+        // Remove comments and nested processing instructions.
+        $xpath = new DOMXPath($doc);
+        foreach (iterator_to_array($xpath->query('//comment() | //processing-instruction()')) as $node) {
+            $node->parentNode->removeChild($node);
+        }
+
+        $animation_tags = ['animate', 'set', 'animatetransform', 'animatemotion', 'animatecolor'];
 
         $elements = [];
         foreach ($doc->getElementsByTagName('*') as $element) {
@@ -439,6 +446,21 @@ if (!function_exists('sp_media_sanitize_svg')) {
                 continue;
             }
 
+            // Animations are kept unless they could rewrite a link or event handler, or set a script URL.
+            if (in_array($tag, $animation_tags, true)) {
+                $target = trim($element->getAttribute('attributeName'));
+                $values = '';
+                foreach (['values', 'from', 'to', 'by'] as $key) {
+                    $values .= ';' . $element->getAttribute($key);
+                }
+                $values = preg_replace('/[\x00-\x20]+/', '', $values);
+                if (preg_match('/(^|:)\s*(href|src|base|on[a-z]+)$/i', $target)
+                    || preg_match('/(javascript|vbscript|data):/i', $values)) {
+                    $element->parentNode->removeChild($element);
+                    continue;
+                }
+            }
+
             if ($tag === 'style') {
                 $css = (string) $element->textContent;
                 $css = preg_replace('/@import[^;]*(;|$)/i', '', $css);
@@ -446,7 +468,7 @@ if (!function_exists('sp_media_sanitize_svg')) {
                 $css = preg_replace('/(javascript|vbscript)\s*:/i', '', $css);
                 $css = preg_replace('/-moz-binding\s*:[^;]*(;|$)/i', '', $css);
                 $css = preg_replace('/behavior\s*:[^;]*(;|$)/i', '', $css);
-                $css = preg_replace('/url\s*\(\s*[\'"]?\s*(?!#)[^)]*\)/i', 'none', $css);
+                $css = preg_replace('/url\s*\((?!\s*[\'"]?\s*#)[^)]*\)/i', 'none', $css);
                 while ($element->firstChild) {
                     $element->removeChild($element->firstChild);
                 }
@@ -486,11 +508,11 @@ if (!function_exists('sp_media_sanitize_svg')) {
                     }
                     continue;
                 }
-                if ($local === 'style' && preg_match('/expression\s*\(|javascript\s*:|vbscript\s*:|@import|url\s*\(\s*[\'"]?\s*(?!#)/i', $value)) {
+                if ($local === 'style' && preg_match('/expression\s*\(|javascript\s*:|vbscript\s*:|@import|url\s*\((?!\s*[\'"]?\s*#)/i', $value)) {
                     $element->removeAttributeNode($attribute);
                     continue;
                 }
-                if (preg_match('/url\s*\(\s*[\'"]?\s*(?!#)/i', $value)) {
+                if (preg_match('/url\s*\((?!\s*[\'"]?\s*#)/i', $value)) {
                     // Block external resource references in presentation attributes.
                     $element->removeAttributeNode($attribute);
                 }
