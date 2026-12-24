@@ -25,6 +25,15 @@
 	if(isset($_GET['error'])) $error = ( function_exists( "filter_var") ) ? filter_var ( $_GET['error'], FILTER_SANITIZE_SPECIAL_CHARS)  : htmlentities($_GET['error']);
 	if(isset($_GET['err'])) $err = ( function_exists( "filter_var") ) ? filter_var ( $_GET['err'], FILTER_SANITIZE_SPECIAL_CHARS)  : htmlentities($_GET['err']);
 	if(isset($_GET['id'])) $errid = ( function_exists( "filter_var") ) ? filter_var ( $_GET['id'], FILTER_SANITIZE_SPECIAL_CHARS)  : htmlentities($_GET['id']);
+	if(!isset($errid)) $errid = '';
+	if(!isset($ptype)) $ptype = '';
+
+	// The calling page may set $id itself, so never assume it is already safe to print.
+	// $safeid is for HTML text, $urlid is for use inside a link's query string.
+	$rawid = isset($id) ? $id : (isset($_GET['id']) ? $_GET['id'] : '');
+	$rawid = is_string($rawid) ? $rawid : '';
+	$safeid = htmlspecialchars($rawid, ENT_QUOTES, 'UTF-8', false); // false: do not double-encode
+	$urlid  = rawurlencode(html_entity_decode($rawid, ENT_QUOTES, 'UTF-8'));
 	if(isset($_GET['updated']) && $_GET['updated'] ==1)	$success = i18n_r('SITE_UPDATED');
 
 	switch ( $update ) {
@@ -37,13 +46,13 @@
 		case 'edit-success':
 			echo '<div class="updated"><p>';
 			if ($ptype == 'edit') { 
-				echo sprintf(i18n_r('ER_YOUR_CHANGES'), $id) .'. <a href="backup-edit.php?p=restore&id='. $id .'&nonce='.get_nonce("restore", "backup-edit.php").'">'.i18n_r('UNDO').'</a>';
+				echo sprintf(i18n_r('ER_YOUR_CHANGES'), $safeid) .'. <a href="backup-edit.php?p=restore&id='. $urlid .'&nonce='.get_nonce("restore", "backup-edit.php").'">'.i18n_r('UNDO').'</a>';
 			} elseif ($ptype == 'restore') {
-				echo sprintf(i18n_r('ER_HASBEEN_REST'), $id);
+				echo sprintf(i18n_r('ER_HASBEEN_REST'), $safeid);
 			} elseif ($ptype == 'delete') {
-				echo sprintf(i18n_r('ER_HASBEEN_DEL'), $errid) .'. <a href="backup-edit.php?p=restore&id='. $errid .'&nonce='.get_nonce("restore", "backup-edit.php").'">'.i18n_r('UNDO').'</a>';
+				echo sprintf(i18n_r('ER_HASBEEN_DEL'), $errid) .'. <a href="backup-edit.php?p=restore&id='. $urlid .'&nonce='.get_nonce("restore", "backup-edit.php").'">'.i18n_r('UNDO').'</a>';
 			} else if($ptype == 'new'){
-				echo sprintf(i18n_r('ER_YOUR_CHANGES'), $id) .'. <a href="deletefile.php?id='. $id .'&nonce='.get_nonce("delete", "deletefile.php").'">'.i18n_r('UNDO').'</a>';
+				echo sprintf(i18n_r('ER_YOUR_CHANGES'), $safeid) .'. <a href="deletefile.php?id='. $urlid .'&nonce='.get_nonce("delete", "deletefile.php").'">'.i18n_r('UNDO').'</a>';
 			}
 			echo '</p></div>';
 		break;
