@@ -1326,6 +1326,7 @@ if (!function_exists('wp_simple_media_ajax_handlers')) {
             $thumb_ext = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
             $saved = [];
             $errors = [];
+            $event_files = [];
 
             foreach ($files as $file) {
                 $check = sp_media_validate_upload($file, 'all');
@@ -1384,6 +1385,11 @@ if (!function_exists('wp_simple_media_ajax_handlers')) {
                     'ext'   => $ext,
                     'size'  => round((int) ($file['size'] ?? 0) / 1024, 1) . ' KB',
                 ];
+                $event_files[] = [
+                    'name'     => $final_name,
+                    'path'     => $sub_dir,
+                    'original' => isset($file['name']) ? (string) $file['name'] : '',
+                ];
             }
 
             if (empty($saved)) {
@@ -1393,6 +1399,9 @@ if (!function_exists('wp_simple_media_ajax_handlers')) {
                     'errors' => $errors,
                 ], 400);
             }
+
+            $GLOBALS['sp_media_event'] = ['files' => $event_files];
+            exec_action('simplepress-media-uploaded');
 
             sp_json([
                 'status' => 'success',
@@ -1601,6 +1610,8 @@ if (!function_exists('wp_simple_media_ajax_handlers')) {
 
             sp_media_meta_rename($path, $newRel);
             sp_log('media_rename', $path . ' -> ' . $newRel);
+            $GLOBALS['sp_media_event'] = ['from' => $path, 'to' => $newRel, 'type' => 'file'];
+            exec_action('simplepress-media-renamed');
 
             sp_json(['status' => 'success', 'file' => [
                 'name' => $newName,
@@ -1664,6 +1675,8 @@ if (!function_exists('wp_simple_media_ajax_handlers')) {
 
             sp_media_meta_rename_folder($path, $newRel);
             sp_log('media_folder_rename', $path . ' -> ' . $newRel);
+            $GLOBALS['sp_media_event'] = ['from' => $path, 'to' => $newRel, 'type' => 'folder'];
+            exec_action('simplepress-media-renamed');
 
             sp_json(['status' => 'success', 'folder' => ['name' => $newName, 'path' => $newRel]]);
         }
@@ -1710,6 +1723,8 @@ if (!function_exists('wp_simple_media_ajax_handlers')) {
                 $deleted++;
             }
             sp_log('media_delete', $deleted . ' file(s)');
+            $GLOBALS['sp_media_event'] = ['paths' => $paths, 'errors' => $errors];
+            exec_action('simplepress-media-deleted');
             sp_json([
                 'status' => empty($errors) ? 'success' : 'partial',
                 'deleted' => $deleted,
