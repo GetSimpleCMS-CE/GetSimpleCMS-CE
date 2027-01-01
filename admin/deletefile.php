@@ -53,6 +53,7 @@ if (isset($_GET['file'])) {
 	$path = (isset($_GET['path'])) ? $_GET['path'] : "";
 	$file = $_GET['file'];
 	$status = delete_upload($file, $path);
+	exec_action('file-deleted');
 	
 	redirect("upload.php?upd=del-".$status."&id=". $file . "&path=" . $path);
 } 
@@ -67,6 +68,8 @@ if (isset($_GET['folder'])) {
 		rmdir($target);
 		// delete thumbs folder
 		rmdir(GSTHUMBNAILPATH . $path . $folder);
+		$status = 'success';
+		exec_action('folder-deleted');
 		redirect("upload.php?upd=del-success&id=". $folder . "&path=".$path);
 	}
 } 
